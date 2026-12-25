@@ -1,0 +1,137 @@
+{
+  "seed": 0,
+  "data_dir": "data",
+  "results_dir": "results",
+  "datasets": {
+    "scifact": {
+      "revision": "b3b5335604bf5ee3c4447671af975ea25143d4f5",
+      "qrels_revision": "2938d17dc3b09882fdb8c12bbbe2e2dc0e75a029",
+      "train": true,
+      "dev": "carve:5"
+    },
+    "nfcorpus": {
+      "revision": "b5026a0e96e8a7ac4f95f482a596389289d46269",
+      "qrels_revision": "a451b3b26d3ae1358f259c1a3a4dd61fcea35a65",
+      "train": true,
+      "dev": "split"
+    },
+    "fiqa": {
+      "revision": "979c07a7cb5ccc6ca009792241fa1250b98055dd",
+      "qrels_revision": "252958f2d646e22cab6d0c72dd3f0d5de6d0655a",
+      "train": true,
+      "dev": "split"
+    },
+    "arguana": {
+      "revision": "9bcf8fc0320c4e3860e25b8b85fa205fcdd7078f",
+      "qrels_revision": "ae5468c6f1c198109a8af5f0d4dc58bd18b6fea7",
+      "train": false,
+      "dev": null
+    },
+    "scidocs": {
+      "revision": "acebceec772628c6679d76d6cff30ad517d17f4e",
+      "qrels_revision": "735ea1048e37b1ebce14c6dc3d33a5edaf66d3dc",
+      "train": false,
+      "dev": null
+    },
+    "trec-covid": {
+      "revision": "7e16fde3016c639c7f856e803f4bab92645562c4",
+      "qrels_revision": "532ac68ee6756ac22c9346eebf65bd3c6a042e10",
+      "train": false,
+      "dev": null
+    }
+  },
+  "bm25": {
+    "k1": 0.9,
+    "b": 0.4
+  },
+  "encoders": {
+    "minilm": {
+      "model": "sentence-transformers/all-MiniLM-L6-v2",
+      "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "query": "",
+      "passage": ""
+    },
+    "bge-small": {
+      "model": "BAAI/bge-small-en-v1.5",
+      "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+      "query": "Represent this sentence for searching relevant passages: ",
+      "passage": ""
+    },
+    "e5-small": {
+      "model": "intfloat/e5-small-v2",
+      "revision": "ffb93f3bd4047442299a41ebb6fa998a38507c52",
+      "query": "query: ",
+      "passage": "passage: "
+    },
+    "bge-base": {
+      "model": "BAAI/bge-base-en-v1.5",
+      "revision": "a5beb1e3e68b9ab74eb54cfd186867f64f240e1a",
+      "query": "Represent this sentence for searching relevant passages: ",
+      "passage": ""
+    }
+  },
+  "rerankers": {
+    "minilm-l6": {
+      "model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+      "revision": "233902d25c440f23af6f7d6e94d2946bac0bee0a"
+    },
+    "minilm-l12": {
+      "model": "cross-encoder/ms-marco-MiniLM-L-12-v2",
+      "revision": "7b0235231ca2674cb8ca8f022859a6eba2b1c968"
+    },
+    "bge-reranker": {
+      "model": "BAAI/bge-reranker-base",
+      "revision": "2cfc18c9415c912f9d8155881c133215df768a70"
+    }
+  },
+  "fusion": {
+    "rrf_k": [
+      10,
+      60
+    ],
+    "weighted_alpha": [
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9
+    ]
+  },
+  "rerank_depths": [
+    10,
+    30,
+    100
+  ],
+  "finetune": {
+    "encoders": [
+      "minilm",
+      "bge-small"
+    ],
+    "encoder": {
+      "epochs": 3,
+      "batch": 32,
+      "lr": 2e-05,
+      "temperature": 0.05,
+      "negatives": 1,
+      "max_pairs": 6000
+    },
+    "reranker": {
+      "base": "minilm-l6",
+      "epochs": 3,
+      "batch": 16,
+      "lr": 1e-05,
+      "negatives": 4,
+      "max_positives": 3000,
+      "dev_depth": 30
+    }
+  },
+  "statistics": {
+    "alpha": 0.05,
+    "permutations": 100000,
+    "bootstrap": 10000
+  }
+}
