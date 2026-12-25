@@ -59,6 +59,8 @@ def train(name):
 
     docs, queries, splits = load(name)
     corpus = Corpus(name, docs)
+    for stale in (Path("data") / "embeddings" / name).glob("*@ft.npy"):
+        stale.unlink()
     out = {}
     for key in FINETUNED:
         out[key] = train_encoder(corpus, key, queries, splits["train"], splits["dev"])

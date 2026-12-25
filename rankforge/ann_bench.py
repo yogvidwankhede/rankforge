@@ -1,30 +1,46 @@
 """Recall-latency curves on a dataset's dense matrix.
 
     python -m rankforge.ann_bench trec-covid bge-small
+
+Encoding (torch) and searching (faiss) run in separate processes: on macOS the two
+libraries each ship an OpenMP runtime and abort when loaded together.
 """
 import json
+import subprocess
 import sys
 from pathlib import Path
 
-from .ann import sweep
-from .data import load
-from .pipeline import Corpus, encode
+import numpy as np
 
 
 def main(name, key="bge-small", queries=200):
-    docs, text, splits = load(name)
+    from .data import load
+    from .pipeline import CACHE, Corpus, encode
+
+    docs, text, _ = load(name)
     corpus = Corpus(name, docs)
     spec, model = corpus.encoder(key)
-    matrix = corpus.matrix(key, model)
-    # test query texts only; no relevance judgments are used here
+    corpus.matrix(key, model)
+    # query texts only; no relevance judgments are used here
     sample = [spec["query"] + text[q] for q in sorted(text)[: int(queries)]]
-    points = sweep(matrix, encode(model, sample))
+    vectors = CACHE / "embeddings" / name / f"{key}.queries.npy"
+    np.save(vectors, encode(model, sample))
+    subprocess.run([sys.executable, "-m", "rankforge.ann_bench", "--search", name, key,
+                    str(vectors)], check=True)
+
+
+def search(name, key, query_path):
+    from .ann import sweep
+
+    matrix = np.load(Path(query_path).with_name(f"{key}.npy"))
+    sample = np.load(query_path)
     path = Path(f"results/ann/{name}.json")
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps({"dataset": name, "encoder": key, "vectors": len(matrix),
                                 "dim": matrix.shape[1], "queries": len(sample),
-                                "points": points}, indent=1) + "\n")
+                                "points": sweep(matrix, sample)}, indent=1) + "\n")
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:])
+    args = sys.argv[1:]
+    search(*args[1:]) if args[0] == "--search" else main(*args)
