@@ -111,6 +111,7 @@
       "minilm",
       "bge-small"
     ],
+    "train_max_length": 256,
     "encoder": {
       "epochs": 3,
       "batch": 32,

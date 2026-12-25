@@ -31,6 +31,11 @@ loss with one BM25 hard negative per pair, temperature 0.05, batch 32, AdamW 2e-
 and the ms-marco-MiniLM-L-6 reranker (binary cross-entropy, 4 BM25 negatives per positive,
 batch 16, AdamW 1e-5, 3 epochs).
 
+Training inputs are truncated to 256 tokens (`finetune.train_max_length`); scoring and test
+runs use each model's own length. This was changed before any test run: at 512 tokens a
+bge-small training step needed about 35 GB of GPU memory on the 36 GB machine and took
+11-26 s, against 0.5 s at 256.
+
 ## Metrics
 nDCG@10 (primary), Recall@100, MRR@10. Gains are the qrel grades. A query with no relevant
 document is excluded. A document with the same id as the query is removed (ArguAna).
