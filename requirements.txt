@@ -1,2 +1,8 @@
+numpy
 datasets
 sentence-transformers
+torch
+faiss-cpu
+fastapi
+uvicorn
+httpx
