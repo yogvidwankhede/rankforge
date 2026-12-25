@@ -1,11 +1,12 @@
 """Fine-tune an encoder or the MiniLM reranker on a train split; keep the best dev epoch."""
 import random
 
-from .dense import ENCODERS, top_k
+from .config import CONFIG, SEED
+from .dense import top_k
 from .pipeline import CACHE, apply_rerank, cross_encoder, encode, mean_ndcg, pair_scores, ranked
 
 
-def pairs_with_negatives(corpus, queries, qrels, negatives, seed=0):
+def pairs_with_negatives(corpus, queries, qrels, negatives, seed=SEED):
     """(query, positive, [hard negatives]) using unjudged BM25 results as negatives."""
     rng = random.Random(seed)
     out = []
@@ -16,14 +17,16 @@ def pairs_with_negatives(corpus, queries, qrels, negatives, seed=0):
     return out
 
 
-def train_encoder(corpus, key, queries, train, dev, epochs=3, batch=32, lr=2e-5, limit=6000):
+def train_encoder(corpus, key, queries, train, dev):
     import torch
 
-    torch.manual_seed(0)
+    cfg = CONFIG["finetune"]["encoder"]
+    epochs, batch = cfg["epochs"], cfg["batch"]
+    torch.manual_seed(SEED)
     spec, model = corpus.encoder(key)
-    examples = [e for e in pairs_with_negatives(corpus, queries, train, 1) if e[2]]
-    random.Random(0).shuffle(examples)
-    examples = examples[:limit]
+    examples = [e for e in pairs_with_negatives(corpus, queries, train, cfg["negatives"]) if e[2]]
+    random.Random(SEED).shuffle(examples)
+    examples = examples[:cfg["max_pairs"]]
     dev_queries = {q: queries[q] for q in sorted(dev)}
 
     def score():
@@ -37,7 +40,7 @@ def train_encoder(corpus, key, queries, train, dev, epochs=3, batch=32, lr=2e-5,
     out = CACHE / "models" / corpus.name / key
     history = [score()]
     model.save(str(out))
-    optimizer = torch.optim.AdamW(model.parameters(), lr=lr)
+    optimizer = torch.optim.AdamW(model.parameters(), lr=cfg["lr"])
 
     def embed(texts):
         features = {k: v.to(model.device) if hasattr(v, "to") else v
@@ -46,13 +49,13 @@ def train_encoder(corpus, key, queries, train, dev, epochs=3, batch=32, lr=2e-5,
 
     for _ in range(epochs):
         model.train()
-        random.Random(len(history)).shuffle(examples)
+        random.Random(SEED + len(history)).shuffle(examples)
         for start in range(0, len(examples), batch):
             chunk = examples[start:start + batch]
             anchors = embed([spec["query"] + queries[q] for q, _, _ in chunk])
-            docs = [d for _, d, _ in chunk] + [n[0] for _, _, n in chunk]
+            docs = [d for _, d, _ in chunk] + [n for _, _, ns in chunk for n in ns]
             targets = embed([spec["passage"] + corpus.docs[d] for d in docs])
-            logits = anchors @ targets.T / 0.05
+            logits = anchors @ targets.T / cfg["temperature"]
             # a document judged relevant to the anchor is not a negative for it
             for i, (q, _, _) in enumerate(chunk):
                 for j, d in enumerate(docs):
@@ -70,16 +73,17 @@ def train_encoder(corpus, key, queries, train, dev, epochs=3, batch=32, lr=2e-5,
             "best_epoch": max(range(len(history)), key=history.__getitem__)}
 
 
-def train_reranker(corpus, queries, train, dev, candidates, depth=30, epochs=3, batch=16,
-                   lr=1e-5, limit=3000):
+def train_reranker(corpus, queries, train, dev, candidates):
     """candidates: {query: [(doc, score)]} dev results to rerank when scoring an epoch."""
     import torch
 
-    torch.manual_seed(0)
-    model = cross_encoder(corpus.name, "minilm-l6")
-    positives = pairs_with_negatives(corpus, queries, train, 4)
-    random.Random(0).shuffle(positives)
-    examples = [(q, d, label) for q, doc, negatives in positives[:limit]
+    cfg = CONFIG["finetune"]["reranker"]
+    depth, epochs, batch = cfg["dev_depth"], cfg["epochs"], cfg["batch"]
+    torch.manual_seed(SEED)
+    model = cross_encoder(corpus.name, cfg["base"])
+    positives = pairs_with_negatives(corpus, queries, train, cfg["negatives"])
+    random.Random(SEED).shuffle(positives)
+    examples = [(q, d, label) for q, doc, negatives in positives[:cfg["max_positives"]]
                 for d, label in [(doc, 1.0)] + [(n, 0.0) for n in negatives]]
     dev_candidates = ranked(candidates)
 
@@ -88,14 +92,14 @@ def train_reranker(corpus, queries, train, dev, candidates, depth=30, epochs=3, 
         scores = pair_scores(model, queries, corpus.docs, dev_candidates, depth)
         return mean_ndcg(apply_rerank(dev_candidates, scores, depth), dev)
 
-    out = CACHE / "models" / corpus.name / "rerank-minilm-l6"
+    out = CACHE / "models" / corpus.name / f"rerank-{cfg['base']}"
     history = [score()]
     model.save_pretrained(str(out))
     network, tokenizer = model.model, model.tokenizer
-    optimizer = torch.optim.AdamW(network.parameters(), lr=lr)
+    optimizer = torch.optim.AdamW(network.parameters(), lr=cfg["lr"])
     for _ in range(epochs):
         network.train()
-        random.Random(len(history)).shuffle(examples)
+        random.Random(SEED + len(history)).shuffle(examples)
         for start in range(0, len(examples), batch):
             chunk = examples[start:start + batch]
             inputs = tokenizer([queries[q] for q, _, _ in chunk],

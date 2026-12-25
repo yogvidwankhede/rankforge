@@ -12,6 +12,8 @@ from pathlib import Path
 
 import numpy as np
 
+from .config import RESULTS
+
 
 def main(name, key="bge-small", queries=200):
     from .data import load
@@ -34,7 +36,7 @@ def search(name, key, query_path):
 
     matrix = np.load(Path(query_path).with_name(f"{key}.npy"))
     sample = np.load(query_path)
-    path = Path(f"results/ann/{name}.json")
+    path = RESULTS / "ann" / f"{name}.json"
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps({"dataset": name, "encoder": key, "vectors": len(matrix),
                                 "dim": matrix.shape[1], "queries": len(sample),

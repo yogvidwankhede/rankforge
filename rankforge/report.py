@@ -4,15 +4,16 @@
 """
 import json
 import statistics
-from pathlib import Path
 
+from .config import CONFIG, RESULTS
 from .data import DATASETS
 from .stats import bootstrap_ci, holm, randomization_p
 
 BASELINE = "bm25"
 
 
-def significance(results, alpha=0.05, n_perm=100_000):
+def significance(results, alpha=CONFIG["statistics"]["alpha"],
+                 n_perm=CONFIG["statistics"]["permutations"]):
     """One Holm family: every (dataset, system) against BM25 on nDCG@10."""
     rows = []
     for result in results:
@@ -23,8 +24,8 @@ def significance(results, alpha=0.05, n_perm=100_000):
                    **{m: statistics.mean(v) for m, v in metrics.items()}}
             if system != BASELINE:
                 row["delta"] = statistics.mean(values) - statistics.mean(base)
-                row["ci95"] = bootstrap_ci(values, base)
-                row["p"] = randomization_p(values, base, n_perm=n_perm)
+                row["ci95"] = bootstrap_ci(values, base, CONFIG["statistics"]["bootstrap"], CONFIG["seed"])
+                row["p"] = randomization_p(values, base, n_perm, CONFIG["seed"])
             rows.append(row)
     tested = [r for r in rows if "p" in r]
     for row, adjusted in zip(tested, holm([r["p"] for r in tested]), strict=True):
@@ -76,13 +77,13 @@ def render(rows, datasets, latency):
 
 
 def main():
-    files = {p.stem: json.loads(p.read_text()) for p in Path("results/test").glob("*.json")}
+    files = {p.stem: json.loads(p.read_text()) for p in (RESULTS / "test").glob("*.json")}
     datasets = [d for d in DATASETS if d in files]
     rows = significance([files[d] for d in datasets])
-    latency = {d: json.loads(Path(f"results/latency/{d}.json").read_text())
-               for d in datasets if Path(f"results/latency/{d}.json").exists()}
-    Path("results/summary.json").write_text(json.dumps(rows, indent=1) + "\n")
-    Path("results/tables.md").write_text(render(rows, datasets, latency))
+    latency = {d: json.loads(path.read_text()) for d in datasets
+               if (path := RESULTS / "latency" / f"{d}.json").exists()}
+    (RESULTS / "summary.json").write_text(json.dumps(rows, indent=1) + "\n")
+    (RESULTS / "tables.md").write_text(render(rows, datasets, latency))
 
 
 if __name__ == "__main__":

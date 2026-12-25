@@ -17,8 +17,11 @@ SciFact (BEIR) test split: 300 queries, 5,183 documents, Apple M4 Max.
 **Finding.** Hybrid fusion beat BM25; adding a general-purpose reranker did not improve on it
 and cost about 8x the latency. The reranker was trained on web search, not scientific claims.
 
+The table above is from version 1 (commit 262fdb9). The multi-dataset study that replaces it
+follows [docs/protocol.md](docs/protocol.md) and is configured in `configs/default.json`:
+
     pip install -r requirements.txt
-    python -m rankforge.evaluate
+    python -m rankforge.reproduce
 
 ## Limits
 One dataset. Exact dense search, so no approximate-index trade-off is measured.

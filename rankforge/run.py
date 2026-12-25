@@ -5,12 +5,16 @@
     python -m rankforge.run select
     python -m rankforge.run test nfcorpus
 """
+import gzip
 import json
+import platform
 import statistics
+import subprocess
 import sys
 import time
-from pathlib import Path
+from importlib import metadata
 
+from .config import CONFIG, DATA, RESULTS
 from .data import DATASETS, load
 from .dense import ENCODERS, top_k
 from .metrics import evaluate, rrf
@@ -28,13 +32,14 @@ from .pipeline import (
 from .rerank import DEPTHS, RERANKERS, reorder
 from .select import choose
 
-RESULTS = Path("results")
-FINETUNED = ("minilm", "bge-small")
+FINETUNED = CONFIG["finetune"]["encoders"]
+RERANK_BASE = CONFIG["finetune"]["reranker"]["base"]
+RUN_DEPTH = 20
 
 
 def write(path, value):
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(value, indent=1, sort_keys=False) + "\n")
+    path.write_text(json.dumps(value, indent=1) + "\n")
 
 
 def read(path):
@@ -51,7 +56,25 @@ def parse_fusion(name):
 
 
 def encoder_keys(name):
-    return list(ENCODERS) + [f"{k}@ft" for k in FINETUNED if DATASETS[name][0]]
+    return list(ENCODERS) + [f"{k}@ft" for k in FINETUNED if DATASETS[name]["train"]]
+
+
+def environment():
+    """What a result file was produced with."""
+    packages = ("torch", "transformers", "sentence-transformers", "datasets", "numpy")
+    commit = subprocess.run(["git", "describe", "--always", "--dirty"], capture_output=True,
+                            text=True).stdout.strip()
+    return {"commit": commit, "seed": CONFIG["seed"], "python": platform.python_version(),
+            "machine": f"{platform.system()} {platform.machine()}",
+            "packages": {p: metadata.version(p) for p in packages}}
+
+
+def save_runs(path, runs, depth=RUN_DEPTH):
+    """The ranked ids behind the metrics, truncated to keep the repository small."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    cut = {s: {q: docs[:depth] for q, docs in run.items()} for s, run in runs.items()}
+    with gzip.GzipFile(path, "wb", mtime=0) as f:
+        f.write(json.dumps(cut, separators=(",", ":")).encode())
 
 
 def train(name):
@@ -59,7 +82,7 @@ def train(name):
 
     docs, queries, splits = load(name)
     corpus = Corpus(name, docs)
-    for stale in (Path("data") / "embeddings" / name).glob("*@ft.npy"):
+    for stale in (DATA / "embeddings" / name).glob("*@ft.npy"):
         stale.unlink()
     out = {}
     for key in FINETUNED:
@@ -69,7 +92,7 @@ def train(name):
     candidates = {q: [(d, 0.0) for d in c]
                   for q, c in fuse(lexical, dense, "rrf", 60).items()}
     out["reranker"] = train_reranker(corpus, queries, splits["train"], splits["dev"], candidates)
-    write(RESULTS / "train" / f"{name}.json", out)
+    write(RESULTS / "train" / f"{name}.json", {**out, "environment": environment()})
 
 
 def dev(name):
@@ -90,7 +113,7 @@ def dev(name):
     encoder = max(table["encoders"], key=table["encoders"].get)
     fusion = max(table["fusion"][encoder], key=table["fusion"][encoder].get)
     candidates = fuse(lexical, dense[encoder], *parse_fusion(fusion))
-    for key in list(RERANKERS) + (["minilm-l6@ft"] if DATASETS[name][0] else []):
+    for key in list(RERANKERS) + ([f"{RERANK_BASE}@ft"] if DATASETS[name]["train"] else []):
         model = cross_encoder(name, key)
         scores = pair_scores(model, queries, docs, candidates, max(DEPTHS))
         table["rerank"][key] = {
@@ -126,9 +149,10 @@ def test(name):
         runs[f"rerank/{key}"] = apply_rerank(candidates, scores, depth)
     write(RESULTS / "test" / f"{name}.json", {
         "dataset": name, "documents": len(docs), "queries": len(queries),
-        "query_ids": sorted(qrels), "choice": choice,
+        "query_ids": sorted(qrels), "choice": choice, "environment": environment(),
         "systems": {s: evaluate(run, qrels) for s, run in runs.items()}})
-    write(Path("data") / "runs" / f"{name}.json", runs)
+    write(DATA / "runs" / f"{name}.json", runs)
+    save_runs(RESULTS / "runs" / f"{name}.json.gz", runs)
     write(RESULTS / "latency" / f"{name}.json", latency(corpus, queries, choice))
 
 

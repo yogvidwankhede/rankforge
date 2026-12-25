@@ -1,11 +1,8 @@
 """Cross-encoder registry and head reranking."""
+from .config import CONFIG
 
-RERANKERS = {
-    "minilm-l6": "cross-encoder/ms-marco-MiniLM-L-6-v2",
-    "minilm-l12": "cross-encoder/ms-marco-MiniLM-L-12-v2",
-    "bge-reranker": "BAAI/bge-reranker-base",
-}
-DEPTHS = (10, 30, 100)
+RERANKERS = CONFIG["rerankers"]
+DEPTHS = CONFIG["rerank_depths"]
 
 
 def reorder(ranked, scores, depth):

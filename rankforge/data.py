@@ -1,14 +1,8 @@
 """BEIR datasets and the splits defined in docs/protocol.md."""
 
-# name -> (has train split, dev source)
-DATASETS = {
-    "scifact": ("train", "carved"),
-    "nfcorpus": ("train", "dev"),
-    "fiqa": ("train", "dev"),
-    "arguana": (None, None),
-    "scidocs": (None, None),
-    "trec-covid": (None, None),
-}
+from .config import CONFIG
+
+DATASETS = CONFIG["datasets"]
 
 
 def carve(qrels, every=5):
@@ -31,18 +25,20 @@ def load(name):
     """Return (docs, queries, splits) where splits maps split name -> qrels."""
     from datasets import load_dataset
 
-    has_train, dev_source = DATASETS[name]
-    corpus = load_dataset(f"BeIR/{name}", "corpus", split="corpus")
-    queries = load_dataset(f"BeIR/{name}", "queries", split="queries")
+    spec = DATASETS[name]
+    pin = {"revision": spec["revision"]}
+    corpus = load_dataset(f"BeIR/{name}", "corpus", split="corpus", **pin)
+    queries = load_dataset(f"BeIR/{name}", "queries", split="queries", **pin)
     docs = {str(d["_id"]): f"{d['title']}. {d['text']}".strip(". ") for d in corpus}
     text = {str(q["_id"]): q["text"] for q in queries}
-    splits = load_dataset(f"BeIR/{name}-qrels")
+    splits = load_dataset(f"BeIR/{name}-qrels", revision=spec["qrels_revision"])
     # Hugging Face names the BEIR dev split "validation".
     out = {"test": qrel_dict(splits["test"])}
-    if has_train:
+    if spec["train"]:
         out["train"] = qrel_dict(splits["train"])
-        if dev_source == "carved":
-            out["train"], out["dev"] = carve(out["train"])
+        kind, _, every = spec["dev"].partition(":")
+        if kind == "carve":
+            out["train"], out["dev"] = carve(out["train"], int(every))
         else:
             out["dev"] = qrel_dict(splits["validation" if "validation" in splits else "dev"])
     return docs, text, out

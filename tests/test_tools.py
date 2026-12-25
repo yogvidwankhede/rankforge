@@ -3,6 +3,7 @@ import unittest
 
 from rankforge.analyze import overlap, terciles, win_tie_loss
 from rankforge.report import render, significance
+from rankforge.reproduce import stages
 from rankforge.serve import Engine, create_app
 
 
@@ -48,6 +49,15 @@ class Report(unittest.TestCase):
         rows = significance([result], n_perm=2000)
         self.assertEqual([None, True, False], [r.get("significant") for r in rows])
         self.assertIn("1.000*", render(rows, ["scifact"], {}))
+
+
+class Reproduce(unittest.TestCase):
+    def test_selection_runs_before_any_test_stage(self):
+        order = [" ".join(s) for s in stages(["scifact", "trec-covid"])]
+        self.assertLess(order.index("run dev scifact"), order.index("run select"))
+        self.assertLess(order.index("run select"), order.index("run test scifact"))
+        self.assertNotIn("run train trec-covid", order)
+        self.assertEqual("report", order[-1])
 
 
 if __name__ == "__main__":

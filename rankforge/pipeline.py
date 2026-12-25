@@ -1,17 +1,18 @@
 """Build each system's run for one dataset split."""
 import statistics
-from pathlib import Path
 
 import numpy as np
 
 from .bm25 import BM25
+from .config import CONFIG
+from .config import DATA as CACHE
 from .data import drop_self
 from .dense import ENCODERS, top_k
 from .metrics import evaluate, rrf, weighted
 from .rerank import RERANKERS, reorder
 
-CACHE = Path("data")
-FUSIONS = [("rrf", 10), ("rrf", 60)] + [("weighted", a / 10) for a in range(1, 10)]
+FUSIONS = ([("rrf", k) for k in CONFIG["fusion"]["rrf_k"]]
+           + [("weighted", a) for a in CONFIG["fusion"]["weighted_alpha"]])
 
 
 def mean_ndcg(run, qrels):
@@ -35,7 +36,7 @@ class Corpus:
 
     def __init__(self, name, docs):
         self.name, self.docs = name, docs
-        self.bm25 = BM25(docs)
+        self.bm25 = BM25(docs, **CONFIG["bm25"])
         self.ids = self.bm25.ids
         self._matrices = {}
 
@@ -45,8 +46,9 @@ class Corpus:
 
         base = key.split("@")[0]
         spec = ENCODERS[base]
-        path = str(CACHE / "models" / self.name / base) if "@" in key else spec["model"]
-        return spec, SentenceTransformer(path)
+        if "@" in key:
+            return spec, SentenceTransformer(str(CACHE / "models" / self.name / base))
+        return spec, SentenceTransformer(spec["model"], revision=spec["revision"])
 
     def matrix(self, key, model=None):
         if key not in self._matrices:
@@ -81,8 +83,10 @@ def cross_encoder(dataset, key):
     from sentence_transformers import CrossEncoder
 
     base = key.split("@")[0]
-    path = str(CACHE / "models" / dataset / f"rerank-{base}") if "@" in key else RERANKERS[base]
-    return CrossEncoder(path, max_length=512)
+    if "@" in key:
+        return CrossEncoder(str(CACHE / "models" / dataset / f"rerank-{base}"), max_length=512)
+    spec = RERANKERS[base]
+    return CrossEncoder(spec["model"], revision=spec["revision"], max_length=512)
 
 
 def pair_scores(model, queries, docs, candidates, depth):

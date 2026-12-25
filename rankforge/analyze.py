@@ -5,9 +5,9 @@
 import json
 import statistics
 import sys
-from pathlib import Path
 
 from .bm25 import tokenize
+from .config import DATA, RESULTS
 
 TERCILES = ("low", "mid", "high")
 
@@ -53,8 +53,8 @@ def compare(systems, pairs, strata):
 def main(name):
     from .data import load
 
-    result = json.loads(Path(f"results/test/{name}.json").read_text())
-    runs = json.loads(Path(f"data/runs/{name}.json").read_text())
+    result = json.loads((RESULTS / "test" / f"{name}.json").read_text())
+    runs = json.loads((DATA / "runs" / f"{name}.json").read_text())
     docs, queries, splits = load(name)
     qrels, ids, systems = splits["test"], result["query_ids"], result["systems"]
     relevant = {q: [docs[d] for d, g in qrels[q].items() if g > 0 and d in docs] for q in ids}
@@ -85,7 +85,7 @@ def main(name):
            "queries": len(ids),
            "comparisons": compare(systems, pairs, strata),
            "examples": examples}
-    path = Path(f"results/analysis/{name}.json")
+    path = RESULTS / "analysis" / f"{name}.json"
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(out, indent=1) + "\n")
 
