@@ -62,8 +62,8 @@ def encoder_keys(name):
 def environment():
     """What a result file was produced with."""
     packages = ("torch", "transformers", "sentence-transformers", "datasets", "numpy")
-    commit = subprocess.run(["git", "describe", "--always", "--dirty"], capture_output=True,
-                            text=True).stdout.strip()
+    commit = subprocess.run(["git", "describe", "--always", "--dirty"], check=False,
+                            capture_output=True, text=True).stdout.strip()
     return {"commit": commit, "seed": CONFIG["seed"], "python": platform.python_version(),
             "machine": f"{platform.system()} {platform.machine()}",
             "packages": {p: metadata.version(p) for p in packages}}
