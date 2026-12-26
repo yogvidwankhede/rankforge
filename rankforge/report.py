@@ -24,7 +24,8 @@ def significance(results, alpha=CONFIG["statistics"]["alpha"],
                    **{m: statistics.mean(v) for m, v in metrics.items()}}
             if system != BASELINE:
                 row["delta"] = statistics.mean(values) - statistics.mean(base)
-                row["ci95"] = bootstrap_ci(values, base, CONFIG["statistics"]["bootstrap"], CONFIG["seed"])
+                row["ci95"] = bootstrap_ci(values, base, CONFIG["statistics"]["bootstrap"],
+                                           CONFIG["seed"])
                 row["p"] = randomization_p(values, base, n_perm, CONFIG["seed"])
             rows.append(row)
     tested = [r for r in rows if "p" in r]
