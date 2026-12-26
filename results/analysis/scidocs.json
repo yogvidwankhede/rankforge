@@ -1,0 +1,296 @@
+{
+ "dataset": "scidocs",
+ "mean_term_overlap": 0.5314991857428777,
+ "unsolved_by_all": 219,
+ "hybrid_recall@100_below_1": 904,
+ "queries": 1000,
+ "comparisons": {
+  "dense/minilm vs bm25": {
+   "wins": 469,
+   "ties": 362,
+   "losses": 169,
+   "term_overlap": {
+    "low": 0.08772909665002283,
+    "mid": 0.08755316956845972,
+    "high": 0.039236206106399885
+   },
+   "query_length": {
+    "low": 0.06713095426875157,
+    "mid": 0.07581117220035268,
+    "high": 0.07163820213920544
+   }
+  },
+  "hybrid/selected vs bm25": {
+   "wins": 478,
+   "ties": 413,
+   "losses": 109,
+   "term_overlap": {
+    "low": 0.07324123586222439,
+    "mid": 0.0859212991561998,
+    "high": 0.06866816929335726
+   },
+   "query_length": {
+    "low": 0.06163395557165268,
+    "mid": 0.0876466404903407,
+    "high": 0.07858496494735737
+   }
+  },
+  "rerank/minilm-l6 vs hybrid/selected": {
+   "wins": 169,
+   "ties": 507,
+   "losses": 324,
+   "term_overlap": {
+    "low": -0.012994757842758409,
+    "mid": -0.01869003965645029,
+    "high": -0.017845845432545
+   },
+   "query_length": {
+    "low": -0.017640762887911075,
+    "mid": -0.019105539258892152,
+    "high": -0.01277038881784791
+   }
+  },
+  "rerank/minilm-l12 vs hybrid/selected": {
+   "wins": 170,
+   "ties": 511,
+   "losses": 319,
+   "term_overlap": {
+    "low": -0.013043226525599385,
+    "mid": -0.017871515241160485,
+    "high": -0.016870729248345432
+   },
+   "query_length": {
+    "low": -0.01499618182164571,
+    "mid": -0.018694680496641684,
+    "high": -0.014088743966199153
+   }
+  },
+  "rerank/bge-reranker vs hybrid/selected": {
+   "wins": 191,
+   "ties": 482,
+   "losses": 327,
+   "term_overlap": {
+    "low": -0.005973606289073745,
+    "mid": -0.017622308344439844,
+    "high": -0.026894642753702472
+   },
+   "query_length": {
+    "low": -0.018241838335643853,
+    "mid": -0.014861065589934561,
+    "high": -0.017350811923960263
+   }
+  }
+ },
+ "examples": {
+  "dense/minilm vs bm25": {
+   "worst": [
+    {
+     "query_id": "6f3b604e98cf705c73c8685aae6c0e911a22a26b",
+     "query": "Live acquisition of main memory data from Android smartphones and smartwatches",
+     "delta": -0.5296347172140421,
+     "top_document": "Smartwatch in vivo. In recent years, the smartwatch has returned as a form factor for mobile computing with some success. Yet it is not clear how smartwatches a"
+    },
+    {
+     "query_id": "41c98c3080159ea3fbef043358fccd5b2576fa6e",
+     "query": "ARQuake: an outdoor/indoor augmented reality first person application",
+     "delta": -0.5087403079104241,
+     "top_document": "1 Augmented Reality. This paper is an overview of technologies that fall under the term augmented reality. Augmented reality refers to a system in which the phy"
+    },
+    {
+     "query_id": "da8fcbcb25d73558752e1d2b1f34c0e5df07ab65",
+     "query": "A Ka-band waveguide-based traveling-wave spatial power divider/combiner",
+     "delta": -0.47963262552099406,
+     "top_document": "Broadband Radial Waveguide Spatial Combiner. A broadband eight-way spatial combiner using coaxial probes and radial waveguides has been proposed and designed. T"
+    }
+   ],
+   "best": [
+    {
+     "query_id": "6d3857fe3e62a400768fb6f51366add5f9ea4889",
+     "query": "When 25 Cents is Too Much: An Experiment on Willingness-To-Sell and Willingness-To-Protect Personal Information",
+     "delta": 0.8789901909062586,
+     "top_document": "Privacy in electronic commerce and the economics of immediate gratification. Dichotomies between privacy attitudes and behavior have been noted in the literatur"
+    },
+    {
+     "query_id": "d4dcbb547492ea63bb1dd2016f2ca1198225d78f",
+     "query": "From Brexit to Trump: Social Media\u2019s Role in Democracy",
+     "delta": 0.8297197050122155,
+     "top_document": "Science and society. Social media and the elections.. C R E D IT : J O E S U T IL F F /J O E S U T L IF F .C O M I n the United States, social media sites\u2014such "
+    },
+    {
+     "query_id": "714c194a2fc326151b905270558aa137f9f22730",
+     "query": "Two privacy-preserving approaches for data publishing with identity reservation",
+     "delta": 0.8297197050122155,
+     "top_document": "Generalizing Data to Provide Anonymity when Disclosing Information (Abstract). The proliferation of information on the Internet and access to fast computers wit"
+    }
+   ]
+  },
+  "hybrid/selected vs bm25": {
+   "worst": [
+    {
+     "query_id": "fcd16bfffd4131b2f41f90b4c832415aea55038b",
+     "query": "Auto-Conditioned Recurrent Networks for Extended Complex Human Motion Synthesis",
+     "delta": -0.34504049865071906,
+     "top_document": "On Human Motion Prediction Using Recurrent Neural Networks. Human motion modelling is a classical problem at the intersection of graphics and computer vision, w"
+    },
+    {
+     "query_id": "1134105faa6a16969fede23d16f0c0df129c5888",
+     "query": "Affordances and Limitations of Immersive Participatory Augmented Reality Simulations for Teaching and Learning",
+     "delta": -0.3391602052736161,
+     "top_document": "ARLearn: Augmented Reality Meets Augmented Virtuality. This article deals with educational opportunities for mixed reality games and related scenarios for learn"
+    },
+    {
+     "query_id": "3cfa669b42a1e0e87bf3aca4d491039495ef87f8",
+     "query": "Enabling Technologies for the Internet of Health Things",
+     "delta": -0.3391602052736161,
+     "top_document": "Cloud-assisted Industrial Internet of Things (IIoT) - Enabled framework for health monitoring. The promising potential of the emerging Internet of Things (IoT) "
+    }
+   ],
+   "best": [
+    {
+     "query_id": "fa8042d025895e22af2d9df3ffb9f67438610fcc",
+     "query": "Two-Phase Malicious Web Page Detection Scheme Using Misuse and Anomaly Detection",
+     "delta": 0.6739577727076378,
+     "top_document": "Effective analysis, characterization, and detection of malicious web pages. The steady evolution of the Web has paved the way for miscreants to take advantage o"
+    },
+    {
+     "query_id": "a6cc38100e4e5a679d920f2fe427d604557b6237",
+     "query": "Measurement of eye size illusion caused by eyeliner, mascara, and eye shadow.",
+     "delta": 0.6426881189719141,
+     "top_document": "A linear regression analysis of the effects of age related pupil dilation change in iris biometrics. Medical studies have shown that average pupil size decrease"
+    },
+    {
+     "query_id": "d99bc2544e4b1f33da5bb8010be8485b41a154f9",
+     "query": "A Semi-automatized Modular Annotation Tool for Ancient Manuscript Annotation",
+     "delta": 0.6273896392636248,
+     "top_document": "Creating Ground Truth for Historical Manuscripts with Document Graphs and Scribbling Interaction. Ground truth is both - indispensable for training and evaluati"
+    }
+   ]
+  },
+  "rerank/minilm-l6 vs hybrid/selected": {
+   "worst": [
+    {
+     "query_id": "fa8042d025895e22af2d9df3ffb9f67438610fcc",
+     "query": "Two-Phase Malicious Web Page Detection Scheme Using Misuse and Anomaly Detection",
+     "delta": -0.3440559425179682,
+     "top_document": "BotCensor: Detecting DGA-Based Botnet Using Two-Stage Anomaly Detection. Nowadays, most botnets utilize domain generation algorithms (DGAs) to build resilient a"
+    },
+    {
+     "query_id": "8407184b67114cbdddfec1bded6bf5a35eb8cb82",
+     "query": "A deep learning approach to document image quality assessment",
+     "delta": -0.32464184259040946,
+     "top_document": "Rating Image Aesthetics Using Deep Learning. This paper investigates unified feature learning and classifier training approaches for image aesthetics assessment"
+    },
+    {
+     "query_id": "21a3a10bd30461c62140bd7ad0153935ae34ae5b",
+     "query": "Autoencoders trained with relevant information: Blending Shannon and Wiener's perspectives",
+     "delta": -0.3198439973728902,
+     "top_document": "Autoencoder node saliency: Selecting relevant latent representations. The autoencoder is an artificial neural network that learns hidden representations of unla"
+    }
+   ],
+   "best": [
+    {
+     "query_id": "5de469ee2a766f24ffbe45ff000efcba97b66cc7",
+     "query": "Design, Implementation, and Performance Evaluation of a Flexible Low-Latency Nanowatt Wake-Up Radio Receiver",
+     "delta": 0.27051296561346355,
+     "top_document": "Nano-Power Wireless Wake-Up Receiver With Serial Peripheral Interface. We designed, implemented, tested and measured an ultra low power Wake Up Receiver (WUR), "
+    },
+    {
+     "query_id": "715be94df3590480a47dba3a6a1eb044e8814e79",
+     "query": "Phishing Website Detection based on Supervised Machine Learning with Wrapper Features Selection",
+     "delta": 0.2508145019041303,
+     "top_document": "CANTINA+: A Feature-Rich Machine Learning Framework for Detecting Phishing Web Sites. Phishing is a plague in cyberspace. Typically, phish detection methods eit"
+    },
+    {
+     "query_id": "e567e0ae41ac2b757b1e069c6d345c6a7413d9c1",
+     "query": "Using AI to Make Predictions on Stock Market",
+     "delta": 0.2370628101507045,
+     "top_document": "Stock Market Forecasting Using Machine Learning Algorithms. Prediction of stock market is a long-time attractive topic to researchers from different fields. In "
+    }
+   ]
+  },
+  "rerank/minilm-l12 vs hybrid/selected": {
+   "worst": [
+    {
+     "query_id": "4b5d2c4bdef08a20ee6bea555de64425f003e46b",
+     "query": "Riesz Fractional Based Model for Enhancing License Plate Detection and Recognition",
+     "delta": -0.3440559425179684,
+     "top_document": "Reliable detection and skew correction method of license plate for PTZ camera-based license plate recognition system. The skewness of license plates affects neg"
+    },
+    {
+     "query_id": "8407184b67114cbdddfec1bded6bf5a35eb8cb82",
+     "query": "A deep learning approach to document image quality assessment",
+     "delta": -0.32464184259040946,
+     "top_document": "Rating Image Aesthetics Using Deep Learning. This paper investigates unified feature learning and classifier training approaches for image aesthetics assessment"
+    },
+    {
+     "query_id": "a6500d8800010e79d83800c9e433435efbc4398e",
+     "query": "Dynamic Multi-Level Multi-Task Learning for Sentence Simplification",
+     "delta": -0.31537449985537325,
+     "top_document": "Improving Distant Supervision with Maxpooled Attention and Sentence-Level Supervision. We propose an effective multitask learning setup for reducing distant sup"
+    }
+   ],
+   "best": [
+    {
+     "query_id": "715be94df3590480a47dba3a6a1eb044e8814e79",
+     "query": "Phishing Website Detection based on Supervised Machine Learning with Wrapper Features Selection",
+     "delta": 0.2459187646597782,
+     "top_document": "CANTINA+: A Feature-Rich Machine Learning Framework for Detecting Phishing Web Sites. Phishing is a plague in cyberspace. Typically, phish detection methods eit"
+    },
+    {
+     "query_id": "e567e0ae41ac2b757b1e069c6d345c6a7413d9c1",
+     "query": "Using AI to Make Predictions on Stock Market",
+     "delta": 0.2370628101507045,
+     "top_document": "Stock Market Forecasting Using Machine Learning Algorithms. Prediction of stock market is a long-time attractive topic to researchers from different fields. In "
+    },
+    {
+     "query_id": "b6981a7736e3ae0c8b90debc0e9c2fde9b66b502",
+     "query": "Personality Consistency in Dogs: A Meta-Analysis",
+     "delta": 0.23216707290635236,
+     "top_document": "Gender differences in personality: a meta-analysis.. Four meta-analyses were conducted to examine gender differences in personality in the literature (1958-1992"
+    }
+   ]
+  },
+  "rerank/bge-reranker vs hybrid/selected": {
+   "worst": [
+    {
+     "query_id": "195a5a538eacb89dcd4cf3fe2c0600ea61dbd15e",
+     "query": "An evaluation of dynamic adaptive streaming over HTTP in vehicular environments",
+     "delta": -0.3583569830262201,
+     "top_document": "Dynamic Adaptive Streaming over HTTP/2.0. MPEG Dynamic Adaptive Streaming over HTTP (DASH) is a new streaming standard that has been recently ratified as an int"
+    },
+    {
+     "query_id": "52d4649f2840e410b5a6681f094dab5e7d3e1db0",
+     "query": "Graphcut Texture Synthesis for Single-Image Superresolution",
+     "delta": -0.32390210666444497,
+     "top_document": "Learning a Deep Convolutional Network for Image Super-Resolution. We propose a deep learning method for single image superresolution (SR). Our method directly l"
+    },
+    {
+     "query_id": "bd034b87414c58fc731c193fdd37f59b3db883fa",
+     "query": "Survey on Different Phases of DigitalForensics Investigation Models",
+     "delta": -0.309303819307132,
+     "top_document": "An Automated Approach for Digital Forensic Analysis of Heterogeneous Big Data. The major challenges with big data examination and analysis are volume, complex i"
+    }
+   ],
+   "best": [
+    {
+     "query_id": "715be94df3590480a47dba3a6a1eb044e8814e79",
+     "query": "Phishing Website Detection based on Supervised Machine Learning with Wrapper Features Selection",
+     "delta": 0.33429588147729244,
+     "top_document": "An Associative Classification Data Mining Approach for Detecting Phishing Websites. Phishing websites are fake websites that are created by dishonest people to "
+    },
+    {
+     "query_id": "030ff7012b92b805a60976f8dbd6a08c1cecebe6",
+     "query": "DCAN: Dual Channel-Wise Alignment Networks for Unsupervised Scene Adaptation",
+     "delta": 0.3086036269561554,
+     "top_document": "Return of Frustratingly Easy Domain Adaptation. Unlike human learning, machine learning often fails to handle changes between training (source) and test (target"
+    },
+    {
+     "query_id": "a1f5c39aece58f6504e0334d96eaede32c7329cf",
+     "query": "Emotion recognition using Speech Processing Using k-nearest neighbor algorithm",
+     "delta": 0.29630021238207854,
+     "top_document": "Toward detecting emotions in spoken dialogs. The importance of automatically recognizing emotions from human speech has grown with the increasing role of spoken"
+    }
+   ]
+  }
+ }
+}

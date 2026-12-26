@@ -1,0 +1,353 @@
+{
+ "dataset": "scifact",
+ "mean_term_overlap": 0.5927096546340893,
+ "unsolved_by_all": 10,
+ "hybrid_recall@100_below_1": 4,
+ "queries": 300,
+ "comparisons": {
+  "dense/minilm vs bm25": {
+   "wins": 71,
+   "ties": 158,
+   "losses": 71,
+   "term_overlap": {
+    "low": 0.15314226415454502,
+    "mid": -0.05737658059061115,
+    "high": -0.12841637661518815
+   },
+   "query_length": {
+    "low": -0.042440246919211826,
+    "mid": -0.012388406473998342,
+    "high": 0.022177960341955908
+   }
+  },
+  "hybrid/selected vs bm25": {
+   "wins": 105,
+   "ties": 169,
+   "losses": 26,
+   "term_overlap": {
+    "low": 0.2784385317185493,
+    "mid": 0.07981981165416847,
+    "high": 0.004605353529351792
+   },
+   "query_length": {
+    "low": 0.1368844504955655,
+    "mid": 0.10403071141626002,
+    "high": 0.12194853499024405
+   }
+  },
+  "rerank/minilm-l6 vs hybrid/selected": {
+   "wins": 37,
+   "ties": 190,
+   "losses": 73,
+   "term_overlap": {
+    "low": -0.06980199624126332,
+    "mid": -0.058956372051495086,
+    "high": -0.0012610846920200725
+   },
+   "query_length": {
+    "low": -0.08107204634192232,
+    "mid": -0.04292803565024511,
+    "high": -0.006019370992611051
+   }
+  },
+  "rerank/minilm-l12 vs hybrid/selected": {
+   "wins": 35,
+   "ties": 195,
+   "losses": 70,
+   "term_overlap": {
+    "low": -0.06209086889673795,
+    "mid": -0.04036284168666507,
+    "high": -0.007864365093618382
+   },
+   "query_length": {
+    "low": -0.08441419276098906,
+    "mid": -0.03491708542408914,
+    "high": 0.009013202508056805
+   }
+  },
+  "rerank/bge-reranker vs hybrid/selected": {
+   "wins": 40,
+   "ties": 196,
+   "losses": 64,
+   "term_overlap": {
+    "low": -0.05818822423845789,
+    "mid": -0.03246646648272224,
+    "high": 0.005659238492785163
+   },
+   "query_length": {
+    "low": -0.052000177584512065,
+    "mid": -0.025771005981471296,
+    "high": -0.007224268662411595
+   }
+  },
+  "rerank/minilm-l6@ft vs hybrid/selected": {
+   "wins": 46,
+   "ties": 201,
+   "losses": 53,
+   "term_overlap": {
+    "low": -0.0006090896554920869,
+    "mid": -0.024887872628472175,
+    "high": 0.0017595613822327472
+   },
+   "query_length": {
+    "low": -0.022955193075219715,
+    "mid": -0.0210598811939759,
+    "high": 0.0202776733674641
+   }
+  }
+ },
+ "examples": {
+  "dense/minilm vs bm25": {
+   "worst": [
+    {
+     "query_id": "1024",
+     "query": "Recurrent mutations occur frequently within CTCF anchor sites adjacent to oncogenes.",
+     "delta": -1.0,
+     "top_document": "Characterization of constitutive CTCF/cohesin loci: a possible role in establishing topological domains in mammalian genomes. BACKGROUND Recent studies suggeste"
+    },
+    {
+     "query_id": "1363",
+     "query": "Venules have a thinner or absent smooth layer compared to arterioles.",
+     "delta": -1.0,
+     "top_document": "Pulmonary vascular lesions in end-stage idiopathic pulmonary fibrosis: Histopathologic study on lung explant specimens and correlations with pulmonary hemodynam"
+    },
+    {
+     "query_id": "294",
+     "query": "Crossover hot spots are not found within gene promoters in Saccharomyces cerevisiae.",
+     "delta": -1.0,
+     "top_document": "A comprehensive genomic binding map of gene and chromatin regulatory proteins in Saccharomyces.. Hundreds of different proteins regulate and implement transcrip"
+    }
+   ],
+   "best": [
+    {
+     "query_id": "54",
+     "query": "AMP-activated protein kinase (AMPK) activation increases inflammation-related fibrosis in the lungs.",
+     "delta": 1.0,
+     "top_document": "Metformin reverses established lung fibrosis in a bleomycin model. Fibrosis is a pathological result of a dysfunctional repair response to tissue injury and occ"
+    },
+    {
+     "query_id": "514",
+     "query": "High dietary calcium intakes are unnecessary for prevention of secondary hyperparathyroidism in subjects with 25(OH)D levels above 75 nmol/liter.",
+     "delta": 1.0,
+     "top_document": "Relationship between serum parathyroid hormone levels, vitamin D sufficiency, and calcium intake.. CONTEXT Adequate vitamin D status for optimum bone health has"
+    },
+    {
+     "query_id": "1382",
+     "query": "aPKCz causes tumour enhancement by affecting glutamine metabolism.",
+     "delta": 1.0,
+     "top_document": "Control of Nutrient Stress-Induced Metabolic Reprogramming by PKC\u03b6 in Tumorigenesis. Tumor cells have high-energetic and anabolic needs and are known to adapt t"
+    }
+   ]
+  },
+  "hybrid/selected vs bm25": {
+   "worst": [
+    {
+     "query_id": "294",
+     "query": "Crossover hot spots are not found within gene promoters in Saccharomyces cerevisiae.",
+     "delta": -0.6666666666666667,
+     "top_document": "YEASTRACT: providing a programmatic access to curated transcriptional regulatory associations in Saccharomyces cerevisiae through a web services interface. The "
+    },
+    {
+     "query_id": "303",
+     "query": "DMRT1 is a sex-determining gene that is epigenetically regulated by the MHM region.",
+     "delta": -0.6309297535714575,
+     "top_document": "Transcripts of the MHM region on the chicken Z chromosome accumulate as non-coding RNA in the nucleus of female cells adjacent to the DMRT1 locus. The male hype"
+    },
+    {
+     "query_id": "845",
+     "query": "Neutrophil extracellular traps (NETs) are released by ANCA-stimulated neutrophils.",
+     "delta": -0.5693234419266069,
+     "top_document": "Infection-induced NETosis is a dynamic process involving neutrophil multitasking in vivo. Neutrophil extracellular traps (NETs) are released as neutrophils die "
+    }
+   ],
+   "best": [
+    {
+     "query_id": "575",
+     "query": "In domesticated populations of Saccharomyces cerevisiae, whole chromosome aneuploidy is very uncommon.",
+     "delta": 1.0,
+     "top_document": "Domestication and Divergence of Saccharomyces cerevisiae Beer Yeasts. Whereas domestication of livestock, pets, and crops is well documented, it is still unclea"
+    },
+    {
+     "query_id": "54",
+     "query": "AMP-activated protein kinase (AMPK) activation increases inflammation-related fibrosis in the lungs.",
+     "delta": 1.0,
+     "top_document": "Metformin reverses established lung fibrosis in a bleomycin model. Fibrosis is a pathological result of a dysfunctional repair response to tissue injury and occ"
+    },
+    {
+     "query_id": "514",
+     "query": "High dietary calcium intakes are unnecessary for prevention of secondary hyperparathyroidism in subjects with 25(OH)D levels above 75 nmol/liter.",
+     "delta": 1.0,
+     "top_document": "Relationship between serum parathyroid hormone levels, vitamin D sufficiency, and calcium intake.. CONTEXT Adequate vitamin D status for optimum bone health has"
+    }
+   ]
+  },
+  "rerank/minilm-l6 vs hybrid/selected": {
+   "worst": [
+    {
+     "query_id": "1279",
+     "query": "The treatment of cancer patients with co-IR blockade precipitates adverse autoimmune events.",
+     "delta": -0.6845351232142712,
+     "top_document": "In vitro characterization of the anti-PD-1 antibody nivolumab, BMS-936558, and in vivo toxicology in non-human primates.. The programmed death-1 (PD-1) receptor"
+    },
+    {
+     "query_id": "1245",
+     "query": "The one-child policy has been successful in lowering population growth.",
+     "delta": -0.6666666666666667,
+     "top_document": "Strategies for optimizing maternal nutrition to promote infant development. BACKGROUND The growing appreciation of the multi-faceted importance of optimal mater"
+    },
+    {
+     "query_id": "660",
+     "query": "Ivermectin is used to treat onchocerciasis.",
+     "delta": -0.6666666666666667,
+     "top_document": "Risk of death with atypical antipsychotic drug treatment for dementia: meta-analysis of randomized placebo-controlled trials.. CONTEXT Atypical antipsychotic me"
+    }
+   ],
+   "best": [
+    {
+     "query_id": "294",
+     "query": "Crossover hot spots are not found within gene promoters in Saccharomyces cerevisiae.",
+     "delta": 0.6666666666666667,
+     "top_document": "Mapping Meiotic Single-Strand DNA Reveals a New Landscape of DNA Double-Strand Breaks in Saccharomyces cerevisiae. DNA double-strand breaks (DSBs), which are fo"
+    },
+    {
+     "query_id": "845",
+     "query": "Neutrophil extracellular traps (NETs) are released by ANCA-stimulated neutrophils.",
+     "delta": 0.5693234419266069,
+     "top_document": "Netting neutrophils in autoimmune small-vessel vasculitis. Small-vessel vasculitis (SVV) is a chronic autoinflammatory condition linked to antineutrophil cytopl"
+    },
+    {
+     "query_id": "3",
+     "query": "1,000 genomes project enables mapping of genetic sequence variation consisting of rare variants with larger penetrance effects than common variants.",
+     "delta": 0.5,
+     "top_document": "Rare Variants Create Synthetic Genome-Wide Associations. Genome-wide association studies (GWAS) have now identified at least 2,000 common variants that appear a"
+    }
+   ]
+  },
+  "rerank/minilm-l12 vs hybrid/selected": {
+   "worst": [
+    {
+     "query_id": "1279",
+     "query": "The treatment of cancer patients with co-IR blockade precipitates adverse autoimmune events.",
+     "delta": -0.6989700043360187,
+     "top_document": "In vitro characterization of the anti-PD-1 antibody nivolumab, BMS-936558, and in vivo toxicology in non-human primates.. The programmed death-1 (PD-1) receptor"
+    },
+    {
+     "query_id": "660",
+     "query": "Ivermectin is used to treat onchocerciasis.",
+     "delta": -0.6989700043360187,
+     "top_document": "Risk of death with atypical antipsychotic drug treatment for dementia: meta-analysis of randomized placebo-controlled trials.. CONTEXT Atypical antipsychotic me"
+    },
+    {
+     "query_id": "1278",
+     "query": "The treatment of cancer patients with co-IR blockade does not cause any adverse autoimmune events.",
+     "delta": -0.6437928128919779,
+     "top_document": "In vitro characterization of the anti-PD-1 antibody nivolumab, BMS-936558, and in vivo toxicology in non-human primates.. The programmed death-1 (PD-1) receptor"
+    }
+   ],
+   "best": [
+    {
+     "query_id": "294",
+     "query": "Crossover hot spots are not found within gene promoters in Saccharomyces cerevisiae.",
+     "delta": 0.6666666666666667,
+     "top_document": "Mapping Meiotic Single-Strand DNA Reveals a New Landscape of DNA Double-Strand Breaks in Saccharomyces cerevisiae. DNA double-strand breaks (DSBs), which are fo"
+    },
+    {
+     "query_id": "800",
+     "query": "Modifying the epigenome in the brain affects the normal human aging process by affecting certain genes related to neurogenesis.",
+     "delta": 0.6437928128919779,
+     "top_document": "Epigenetic mechanisms in neurological disease. The exploration of brain epigenomes, which consist of various types of DNA methylation and covalent histone modif"
+    },
+    {
+     "query_id": "845",
+     "query": "Neutrophil extracellular traps (NETs) are released by ANCA-stimulated neutrophils.",
+     "delta": 0.5693234419266069,
+     "top_document": "Netting neutrophils in autoimmune small-vessel vasculitis. Small-vessel vasculitis (SVV) is a chronic autoinflammatory condition linked to antineutrophil cytopl"
+    }
+   ]
+  },
+  "rerank/bge-reranker vs hybrid/selected": {
+   "worst": [
+    {
+     "query_id": "388",
+     "query": "Ethanol stress decreases the expression of IBP in bacteria.",
+     "delta": -0.6131471927654584,
+     "top_document": "Complex physiology and compound stress responses during fermentation of alkali-pretreated corn stover hydrolysate by an Escherichia coli ethanologen.. The physi"
+    },
+    {
+     "query_id": "637",
+     "query": "Input from  mental and physical health care professionals is effective at decreasing homelessness.",
+     "delta": -0.6131471927654584,
+     "top_document": "From youth to adult homelessness. Governments have shown an interest in early intervention strategies to reduce youth homelessness, but critics say that early i"
+    },
+    {
+     "query_id": "859",
+     "query": "Normal expression of RUNX1 has tumor-promoting effects.",
+     "delta": -0.6131471927654584,
+     "top_document": "The long non-coding RNA H19-derived miR-675 modulates human gastric cancer cell proliferation by targeting tumor suppressor RUNX1.. The lncRNA H19 has been rece"
+    }
+   ],
+   "best": [
+    {
+     "query_id": "845",
+     "query": "Neutrophil extracellular traps (NETs) are released by ANCA-stimulated neutrophils.",
+     "delta": 0.5693234419266069,
+     "top_document": "Netting neutrophils in autoimmune small-vessel vasculitis. Small-vessel vasculitis (SVV) is a chronic autoinflammatory condition linked to antineutrophil cytopl"
+    },
+    {
+     "query_id": "691",
+     "query": "Leukemia associated Rho guanine nucleotide-exchange factor represses RhoA in response to SRC activation.",
+     "delta": 0.5,
+     "top_document": "The Rho GEFs LARG and GEF-H1 regulate the mechanical response to force on integrins. How individual cells respond to mechanical forces is of considerable intere"
+    },
+    {
+     "query_id": "3",
+     "query": "1,000 genomes project enables mapping of genetic sequence variation consisting of rare variants with larger penetrance effects than common variants.",
+     "delta": 0.5,
+     "top_document": "Rare Variants Create Synthetic Genome-Wide Associations. Genome-wide association studies (GWAS) have now identified at least 2,000 common variants that appear a"
+    }
+   ]
+  },
+  "rerank/minilm-l6@ft vs hybrid/selected": {
+   "worst": [
+    {
+     "query_id": "1245",
+     "query": "The one-child policy has been successful in lowering population growth.",
+     "delta": -0.6989700043360187,
+     "top_document": "Evidence-based interventions for improvement of maternal and child nutrition: what can be done and at what cost?. Maternal undernutrition contributes to 800,000"
+    },
+    {
+     "query_id": "1279",
+     "query": "The treatment of cancer patients with co-IR blockade precipitates adverse autoimmune events.",
+     "delta": -0.6845351232142712,
+     "top_document": "Key questions about the checkpoint blockade-are microRNAs an answer?. The introduction of immune-checkpoint blockade in the cancer therapy led to a paradigm cha"
+    },
+    {
+     "query_id": "660",
+     "query": "Ivermectin is used to treat onchocerciasis.",
+     "delta": -0.6845351232142712,
+     "top_document": "Olmesartan-based therapies: an effective way to improve blood pressure control and cardiovascular protection.. The main purpose in hypertension treatment is the"
+    }
+   ],
+   "best": [
+    {
+     "query_id": "800",
+     "query": "Modifying the epigenome in the brain affects the normal human aging process by affecting certain genes related to neurogenesis.",
+     "delta": 0.6437928128919779,
+     "top_document": "Epigenetic mechanisms in neurological disease. The exploration of brain epigenomes, which consist of various types of DNA methylation and covalent histone modif"
+    },
+    {
+     "query_id": "845",
+     "query": "Neutrophil extracellular traps (NETs) are released by ANCA-stimulated neutrophils.",
+     "delta": 0.5693234419266069,
+     "top_document": "Netting neutrophils in autoimmune small-vessel vasculitis. Small-vessel vasculitis (SVV) is a chronic autoinflammatory condition linked to antineutrophil cytopl"
+    },
+    {
+     "query_id": "3",
+     "query": "1,000 genomes project enables mapping of genetic sequence variation consisting of rare variants with larger penetrance effects than common variants.",
+     "delta": 0.5,
+     "top_document": "Rare Variants Create Synthetic Genome-Wide Associations. Genome-wide association studies (GWAS) have now identified at least 2,000 common variants that appear a"
+    }
+   ]
+  }
+ }
+}
