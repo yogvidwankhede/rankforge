@@ -1,6 +1,6 @@
 """Recall-latency curves on a dataset's dense matrix.
 
-    python -m rankforge.ann_bench trec-covid bge-small
+    python -m rankforge.ann_bench trec-covid bge-base
 
 Encoding (torch) and searching (faiss) run in separate processes: on macOS the two
 libraries each ship an OpenMP runtime and abort when loaded together.
@@ -15,7 +15,7 @@ import numpy as np
 from .config import RESULTS
 
 
-def main(name, key="bge-small", queries=200):
+def main(name, key="bge-base", queries=200):
     from .data import load
     from .pipeline import CACHE, Corpus, encode
 

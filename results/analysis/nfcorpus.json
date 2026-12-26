@@ -1,0 +1,353 @@
+{
+ "dataset": "nfcorpus",
+ "mean_term_overlap": 0.629870799994639,
+ "unsolved_by_all": 57,
+ "hybrid_recall@100_below_1": 300,
+ "queries": 323,
+ "comparisons": {
+  "dense/minilm vs bm25": {
+   "wins": 121,
+   "ties": 108,
+   "losses": 94,
+   "term_overlap": {
+    "low": 0.04899367784232217,
+    "mid": 0.04381424231891841,
+    "high": -0.05372422535840052
+   },
+   "query_length": {
+    "low": -0.037059715889394496,
+    "mid": 0.0008471351729099448,
+    "high": 0.07650207459294822
+   }
+  },
+  "hybrid/selected vs bm25": {
+   "wins": 154,
+   "ties": 114,
+   "losses": 55,
+   "term_overlap": {
+    "low": 0.08464085579254468,
+    "mid": 0.0997347087313148,
+    "high": 0.04355028054060554
+   },
+   "query_length": {
+    "low": 0.04791137372746575,
+    "mid": 0.0611046792070203,
+    "high": 0.11961408663081426
+   }
+  },
+  "rerank/minilm-l6 vs hybrid/selected": {
+   "wins": 88,
+   "ties": 146,
+   "losses": 89,
+   "term_overlap": {
+    "low": -0.015048145229344518,
+    "mid": -0.0028292049898334896,
+    "high": 0.0030456099187349157
+   },
+   "query_length": {
+    "low": -0.012295705997209945,
+    "mid": 0.002627777850819338,
+    "high": -0.005240535724826198
+   }
+  },
+  "rerank/minilm-l12 vs hybrid/selected": {
+   "wins": 77,
+   "ties": 146,
+   "losses": 100,
+   "term_overlap": {
+    "low": -0.015975500395356154,
+    "mid": -0.013413545883160833,
+    "high": -0.008082746818092788
+   },
+   "query_length": {
+    "low": -0.01714607133543656,
+    "mid": -0.01045831182983528,
+    "high": -0.009884089025854243
+   }
+  },
+  "rerank/bge-reranker vs hybrid/selected": {
+   "wins": 76,
+   "ties": 129,
+   "losses": 118,
+   "term_overlap": {
+    "low": -0.005939307435145974,
+    "mid": -0.04580524284691405,
+    "high": -0.0012260875177646574
+   },
+   "query_length": {
+    "low": -0.009219388273308694,
+    "mid": -0.008183897724705349,
+    "high": -0.03588829819698864
+   }
+  },
+  "rerank/minilm-l6@ft vs hybrid/selected": {
+   "wins": 88,
+   "ties": 146,
+   "losses": 89,
+   "term_overlap": {
+    "low": -0.015048145229344518,
+    "mid": -0.0028292049898334896,
+    "high": 0.0030456099187349157
+   },
+   "query_length": {
+    "low": -0.012295705997209945,
+    "mid": 0.002627777850819338,
+    "high": -0.005240535724826198
+   }
+  }
+ },
+ "examples": {
+  "dense/minilm vs bm25": {
+   "worst": [
+    {
+     "query_id": "PLAIN-1473",
+     "query": "kohlrabi",
+     "delta": -1.0,
+     "top_document": "Variability of iodine content in common commercially available edible seaweeds.. Dietary seaweeds, common in Asia and in Asian restaurants, have become establis"
+    },
+    {
+     "query_id": "PLAIN-2081",
+     "query": "shelf life",
+     "delta": -0.6989700043360187,
+     "top_document": "Longevity and diet. Myth or pragmatism?. Longevity is a very complex phenomenon, because many environmental, behavioral, socio-demographic and dietary factors i"
+    },
+    {
+     "query_id": "PLAIN-1288",
+     "query": "grapes",
+     "delta": -0.6083169141195837,
+     "top_document": "Prospective study of grapefruit intake and risk of breast cancer in postmenopausal women: the Multiethnic Cohort Study. In vitro and in vivo studies have shown "
+    }
+   ],
+   "best": [
+    {
+     "query_id": "PLAIN-3026",
+     "query": "Vitamin C-Enriched Bacon",
+     "delta": 0.6309297535714575,
+     "top_document": "Effect of vitamin C supplements on physical performance.. Vitamin C is an essential component of the diet and may reduce the adverse effects of exercise-induced"
+    },
+    {
+     "query_id": "PLAIN-1537",
+     "query": "low-carb diets",
+     "delta": 0.5884674004369673,
+     "top_document": "The effect of a plant-based low-carbohydrate (\"Eco-Atkins\") diet on body weight and blood lipid concentrations in hyperlipidemic subjects.. BACKGROUND: Low-carb"
+    },
+    {
+     "query_id": "PLAIN-2470",
+     "query": "Is Milk Good for Our Bones?",
+     "delta": 0.5868730338750744,
+     "top_document": "Milk intake and risk of hip fracture in men and women: a meta-analysis of prospective cohort studies.. Milk contains calcium, phosphorus, and protein and is for"
+    }
+   ]
+  },
+  "hybrid/selected vs bm25": {
+   "worst": [
+    {
+     "query_id": "PLAIN-1374",
+     "query": "hormonal dysfunction",
+     "delta": -0.29062463495158997,
+     "top_document": "The effect of marjoram (Origanum majorana) tea on the hormonal profile of women with polycystic ovary syndrome: a randomised controlled pilot study.. BACKGROUND"
+    },
+    {
+     "query_id": "PLAIN-1721",
+     "query": "NIH-AARP study",
+     "delta": -0.27358726976933634,
+     "top_document": "Intensity and timing of physical activity in relation to postmenopausal breast cancer risk: the prospective NIH-AARP Diet and Health Study. Background Despite s"
+    },
+    {
+     "query_id": "PLAIN-3171",
+     "query": "Convergence of Evidence",
+     "delta": -0.24785334910617754,
+     "top_document": "Myths, Presumptions, and Facts about Obesity. BACKGROUND Many beliefs about obesity persist in the absence of supporting scientific evidence (presumptions); som"
+    }
+   ],
+   "best": [
+    {
+     "query_id": "PLAIN-3026",
+     "query": "Vitamin C-Enriched Bacon",
+     "delta": 1.0,
+     "top_document": "Effects of vitamins C and E on N-nitroso compound formation, carcinogenesis, and cancer.. The properties of N-nitroso compounds (NNC) and of vitamins C and E ar"
+    },
+    {
+     "query_id": "PLAIN-1679",
+     "query": "myelopathy",
+     "delta": 1.0,
+     "top_document": "Irreversible subacute sclerotic combined degeneration of the spinal cord in a vegan subject.. OBJECTIVE: We describe a case of irreversible subacute sclerotic c"
+    },
+    {
+     "query_id": "PLAIN-551",
+     "query": "amnesia",
+     "delta": 0.6131471927654584,
+     "top_document": "Amnesic shellfish poison.. Amnesic shellfish poisoning (ASP) is caused by consumption of shellfish that have accumulated domoic acid, a neurotoxin produced by s"
+    }
+   ]
+  },
+  "rerank/minilm-l6 vs hybrid/selected": {
+   "worst": [
+    {
+     "query_id": "PLAIN-1679",
+     "query": "myelopathy",
+     "delta": -0.7109351736821121,
+     "top_document": "Outbreak of progressive inflammatory neuropathy following exposure to aerosolized porcine neural tissue.. In the fall of 2007, the Minnesota Department of Healt"
+    },
+    {
+     "query_id": "PLAIN-551",
+     "query": "amnesia",
+     "delta": -0.4359079059814106,
+     "top_document": "Prevalence of Cognitive Impairment without Dementia in the United States. Background Cognitive impairment without dementia is associated with increased risk for"
+    },
+    {
+     "query_id": "PLAIN-2830",
+     "query": "Neurobiology of Artificial Sweeteners",
+     "delta": -0.3636769181915874,
+     "top_document": "Possible neurologic effects of aspartame, a widely used food additive.. The artificial sweetener aspartame (L-aspartyl-L-phenylalanyl-methyl ester), is consumed"
+    }
+   ],
+   "best": [
+    {
+     "query_id": "PLAIN-2291",
+     "query": "ultra-processed foods",
+     "delta": 0.23216707290635236,
+     "top_document": "Profits and pandemics: prevention of harmful effects of tobacco, alcohol, and ultra-processed food and drink industries.. The 2011 UN high-level meeting on non-"
+    },
+    {
+     "query_id": "PLAIN-1320",
+     "query": "Harvard Physicians\u2019 Study II",
+     "delta": 0.20714198040934612,
+     "top_document": "Multivitamins in the Prevention of Cancer in Men: The Physicians\u2019 Health Study II Randomized Controlled Trial. Context Multivitamin preparations are the most co"
+    },
+    {
+     "query_id": "PLAIN-383",
+     "query": "What do you think of Dr. Jenkins' take on paleolithic diets?",
+     "delta": 0.16958010263680806,
+     "top_document": "Evolution of the human diet: linking our ancestral diet to modern functional foods as a means of chronic disease prevention.. The evolution of the human diet ov"
+    }
+   ]
+  },
+  "rerank/minilm-l12 vs hybrid/selected": {
+   "worst": [
+    {
+     "query_id": "PLAIN-1679",
+     "query": "myelopathy",
+     "delta": -0.6845351232142712,
+     "top_document": "An outbreak of neurological autoimmunity with polyradiculoneuropathy in workers exposed to aerosolised porcine neural tissue: a descriptive study.. BACKGROUND: "
+    },
+    {
+     "query_id": "PLAIN-3026",
+     "query": "Vitamin C-Enriched Bacon",
+     "delta": -0.5693234419266069,
+     "top_document": "Vitamins E and C in the Prevention of Cardiovascular Disease in Men: The Physicians\u2019 Health Study II Randomized Trial. Context Basic and observational studies s"
+    },
+    {
+     "query_id": "PLAIN-551",
+     "query": "amnesia",
+     "delta": -0.4359079059814106,
+     "top_document": "The cumulative cost of additional wakefulness: dose-response effects on neurobehavioral functions and sleep physiology from chronic sleep restricti.... OBJECTIV"
+    }
+   ],
+   "best": [
+    {
+     "query_id": "PLAIN-2291",
+     "query": "ultra-processed foods",
+     "delta": 0.23216707290635236,
+     "top_document": "Profits and pandemics: prevention of harmful effects of tobacco, alcohol, and ultra-processed food and drink industries.. The 2011 UN high-level meeting on non-"
+    },
+    {
+     "query_id": "PLAIN-3251",
+     "query": "EPIC Study",
+     "delta": 0.22121065379518332,
+     "top_document": "Fruit and vegetable intake and overall cancer risk in the European Prospective Investigation into Cancer and Nutrition (EPIC).. BACKGROUND: It is widely believe"
+    },
+    {
+     "query_id": "PLAIN-1441",
+     "query": "Japan",
+     "delta": 0.16198536297820942,
+     "top_document": "Incidence of Type 2 Diabetes in Japan: A Systematic Review and Meta-Analysis. Background The definition of incident type 2 diabetes varies across studies; hence"
+    }
+   ]
+  },
+  "rerank/bge-reranker vs hybrid/selected": {
+   "worst": [
+    {
+     "query_id": "PLAIN-1679",
+     "query": "myelopathy",
+     "delta": -0.6845351232142712,
+     "top_document": "An outbreak of neurological autoimmunity with polyradiculoneuropathy in workers exposed to aerosolised porcine neural tissue: a descriptive study.. BACKGROUND: "
+    },
+    {
+     "query_id": "PLAIN-3074",
+     "query": "How to Help Prevent Abdominal Aortic Aneurysms",
+     "delta": -0.6666666666666667,
+     "top_document": "Preventing and arresting coronary atherosclerosis.. The good news about coronary atherosclerosis is that it takes an awful lot of plaque before symptoms of myoc"
+    },
+    {
+     "query_id": "PLAIN-3026",
+     "query": "Vitamin C-Enriched Bacon",
+     "delta": -0.5,
+     "top_document": "Vitamins C and E and Beta Carotene Supplementation and Cancer Risk: A Randomized Controlled Trial. Background Observational studies suggested that a diet high i"
+    }
+   ],
+   "best": [
+    {
+     "query_id": "PLAIN-2291",
+     "query": "ultra-processed foods",
+     "delta": 0.23216707290635236,
+     "top_document": "Profits and pandemics: prevention of harmful effects of tobacco, alcohol, and ultra-processed food and drink industries.. The 2011 UN high-level meeting on non-"
+    },
+    {
+     "query_id": "PLAIN-531",
+     "query": "alternative medicine",
+     "delta": 0.1848069573280242,
+     "top_document": "A systematic review of systematic reviews of homeopathy. Homeopathy remains one of the most controversial subjects in therapeutics. This article is an attempt t"
+    },
+    {
+     "query_id": "PLAIN-383",
+     "query": "What do you think of Dr. Jenkins' take on paleolithic diets?",
+     "delta": 0.16958010263680806,
+     "top_document": "Evolution of the human diet: linking our ancestral diet to modern functional foods as a means of chronic disease prevention.. The evolution of the human diet ov"
+    }
+   ]
+  },
+  "rerank/minilm-l6@ft vs hybrid/selected": {
+   "worst": [
+    {
+     "query_id": "PLAIN-1679",
+     "query": "myelopathy",
+     "delta": -0.7109351736821121,
+     "top_document": "Outbreak of progressive inflammatory neuropathy following exposure to aerosolized porcine neural tissue.. In the fall of 2007, the Minnesota Department of Healt"
+    },
+    {
+     "query_id": "PLAIN-551",
+     "query": "amnesia",
+     "delta": -0.4359079059814106,
+     "top_document": "Prevalence of Cognitive Impairment without Dementia in the United States. Background Cognitive impairment without dementia is associated with increased risk for"
+    },
+    {
+     "query_id": "PLAIN-2830",
+     "query": "Neurobiology of Artificial Sweeteners",
+     "delta": -0.3636769181915874,
+     "top_document": "Possible neurologic effects of aspartame, a widely used food additive.. The artificial sweetener aspartame (L-aspartyl-L-phenylalanyl-methyl ester), is consumed"
+    }
+   ],
+   "best": [
+    {
+     "query_id": "PLAIN-2291",
+     "query": "ultra-processed foods",
+     "delta": 0.23216707290635236,
+     "top_document": "Profits and pandemics: prevention of harmful effects of tobacco, alcohol, and ultra-processed food and drink industries.. The 2011 UN high-level meeting on non-"
+    },
+    {
+     "query_id": "PLAIN-1320",
+     "query": "Harvard Physicians\u2019 Study II",
+     "delta": 0.20714198040934612,
+     "top_document": "Multivitamins in the Prevention of Cancer in Men: The Physicians\u2019 Health Study II Randomized Controlled Trial. Context Multivitamin preparations are the most co"
+    },
+    {
+     "query_id": "PLAIN-383",
+     "query": "What do you think of Dr. Jenkins' take on paleolithic diets?",
+     "delta": 0.16958010263680806,
+     "top_document": "Evolution of the human diet: linking our ancestral diet to modern functional foods as a means of chronic disease prevention.. The evolution of the human diet ov"
+    }
+   ]
+  }
+ }
+}

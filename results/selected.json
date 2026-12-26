@@ -1,0 +1,41 @@
+{
+ "fiqa": {
+  "encoder": "bge-base",
+  "fusion": "weighted:0.8",
+  "depth": {
+   "minilm-l6": 10,
+   "minilm-l12": 10,
+   "bge-reranker": 10,
+   "minilm-l6@ft": 10
+  }
+ },
+ "nfcorpus": {
+  "encoder": "bge-base",
+  "fusion": "weighted:0.7",
+  "depth": {
+   "minilm-l6": 10,
+   "minilm-l12": 10,
+   "bge-reranker": 10,
+   "minilm-l6@ft": 10
+  }
+ },
+ "scifact": {
+  "encoder": "bge-small@ft",
+  "fusion": "weighted:0.7",
+  "depth": {
+   "minilm-l6": 10,
+   "minilm-l12": 10,
+   "bge-reranker": 10,
+   "minilm-l6@ft": 10
+  }
+ },
+ "pooled": {
+  "encoder": "bge-base",
+  "fusion": "weighted:0.7",
+  "depth": {
+   "minilm-l6": 10,
+   "minilm-l12": 10,
+   "bge-reranker": 10
+  }
+ }
+}

@@ -1,0 +1,353 @@
+{
+ "dataset": "fiqa",
+ "mean_term_overlap": 0.6046682350671425,
+ "unsolved_by_all": 112,
+ "hybrid_recall@100_below_1": 286,
+ "queries": 648,
+ "comparisons": {
+  "dense/minilm vs bm25": {
+   "wins": 316,
+   "ties": 222,
+   "losses": 110,
+   "term_overlap": {
+    "low": 0.2030278153463774,
+    "mid": 0.15713307138180688,
+    "high": 0.053337708986515665
+   },
+   "query_length": {
+    "low": 0.10553945003796396,
+    "mid": 0.14823603184131826,
+    "high": 0.15972311383541773
+   }
+  },
+  "hybrid/selected vs bm25": {
+   "wins": 357,
+   "ties": 222,
+   "losses": 69,
+   "term_overlap": {
+    "low": 0.20832079859529065,
+    "mid": 0.20430668100071178,
+    "high": 0.1458034695180367
+   },
+   "query_length": {
+    "low": 0.14876281963872978,
+    "mid": 0.20064763548741002,
+    "high": 0.2090204939878993
+   }
+  },
+  "rerank/minilm-l6 vs hybrid/selected": {
+   "wins": 127,
+   "ties": 347,
+   "losses": 174,
+   "term_overlap": {
+    "low": -0.009887683590106059,
+    "mid": -0.01357210643148205,
+    "high": -0.018680724957494378
+   },
+   "query_length": {
+    "low": -0.007717849115735947,
+    "mid": -0.009043438926837849,
+    "high": -0.025379226936508695
+   }
+  },
+  "rerank/minilm-l12 vs hybrid/selected": {
+   "wins": 147,
+   "ties": 328,
+   "losses": 173,
+   "term_overlap": {
+    "low": -0.014753859716242188,
+    "mid": -0.013242767986936979,
+    "high": -0.008216377259673188
+   },
+   "query_length": {
+    "low": -0.0030191269582323173,
+    "mid": -0.00988405411073156,
+    "high": -0.023309823893888477
+   }
+  },
+  "rerank/bge-reranker vs hybrid/selected": {
+   "wins": 127,
+   "ties": 322,
+   "losses": 199,
+   "term_overlap": {
+    "low": -0.014420805459311204,
+    "mid": -0.025622793849535256,
+    "high": -0.0345298282218388
+   },
+   "query_length": {
+    "low": -0.023735437538928747,
+    "mid": -0.026170283725821804,
+    "high": -0.024667706265934713
+   }
+  },
+  "rerank/minilm-l6@ft vs hybrid/selected": {
+   "wins": 127,
+   "ties": 347,
+   "losses": 174,
+   "term_overlap": {
+    "low": -0.009887683590106059,
+    "mid": -0.01357210643148205,
+    "high": -0.018680724957494378
+   },
+   "query_length": {
+    "low": -0.007717849115735947,
+    "mid": -0.009043438926837849,
+    "high": -0.025379226936508695
+   }
+  }
+ },
+ "examples": {
+  "dense/minilm vs bm25": {
+   "worst": [
+    {
+     "query_id": "10601",
+     "query": "Bitcoin Cost Basis Purchases",
+     "delta": -1.0,
+     "top_document": "\"According to the following article the answer is \"\"first-in, first-out\"\": http://smallbusiness.chron.com/calculate-cost-basis-stock-multiple-purchases-21588.ht"
+    },
+    {
+     "query_id": "1469",
+     "query": "Why do some companies report how well their EBITDA performed even if their overall net profit did equally well?",
+     "delta": -1.0,
+     "top_document": "EBIT could be lower due to non-operating revenues such as investments in other companies, tax reliefs, adjustments to incorrect loss provisions and various othe"
+    },
+    {
+     "query_id": "1832",
+     "query": "Warren Buffett and Charles Munger advice for small investors?",
+     "delta": -1.0,
+     "top_document": "Commonly recommended books:  Intelligent Investor - Graham One Up On Wall Street - Lynch The Essays of Warren Buffett : Lessons for Corporate America - Cunningh"
+    }
+   ],
+   "best": [
+    {
+     "query_id": "9824",
+     "query": "Where can end-of-day data be downloaded for corporate bonds?",
+     "delta": 1.0,
+     "top_document": "Here is one from a Bloomberg partnership, it is free. To get the end of day prices, you may need some programming done. PM me if you need help with that. Gettin"
+    },
+    {
+     "query_id": "939",
+     "query": "How to correct a tax return filed electronically and already approved?",
+     "delta": 1.0,
+     "top_document": "Simply file an amended return to correct the mistake. This happens all the time and is a standard procedure that every legitimate tax pro can handle. You can wo"
+    },
+    {
+     "query_id": "929",
+     "query": "Freelancer: Should I start a second bank account?",
+     "delta": 1.0,
+     "top_document": "I feel the need to separate my freelance accounts from my personal accounts. Yes, you should. Should I start another savings account or a current account? Do yo"
+    }
+   ]
+  },
+  "hybrid/selected vs bm25": {
+   "worst": [
+    {
+     "query_id": "1469",
+     "query": "Why do some companies report how well their EBITDA performed even if their overall net profit did equally well?",
+     "delta": -1.0,
+     "top_document": "Greetings r/finance!! I have a question regarding EBIT and the company that I work for.   The steel company I work for reported they made a profit of $1.3 billi"
+    },
+    {
+     "query_id": "4968",
+     "query": "Reasons behind a large price movement of a penny stock without any recent news releases?",
+     "delta": -1.0,
+     "top_document": "It could be an endless number of reasons for it.  It could simply just be a break through a long term resistance causing technical traders to jump in.  It could"
+    },
+    {
+     "query_id": "3039",
+     "query": "Can increasing my tax withholding from my full-time job cover FICA taxes for my freelance work?",
+     "delta": -0.6989700043360187,
+     "top_document": "The W4 specifies withholding for income taxes, FICA taxes are not impacted. The tax withholding is do that you do not need to make estimated tax payments. Faili"
+    }
+   ],
+   "best": [
+    {
+     "query_id": "9929",
+     "query": "Investing in commodities, pros and cons?",
+     "delta": 1.0,
+     "top_document": "Another disadvantage is the inability to value commodities in an accounting sense. In contrast with stocks, bonds and real estate, commodities don't generate ca"
+    },
+    {
+     "query_id": "9824",
+     "query": "Where can end-of-day data be downloaded for corporate bonds?",
+     "delta": 1.0,
+     "top_document": "Here is one from a Bloomberg partnership, it is free. To get the end of day prices, you may need some programming done. PM me if you need help with that. Gettin"
+    },
+    {
+     "query_id": "929",
+     "query": "Freelancer: Should I start a second bank account?",
+     "delta": 1.0,
+     "top_document": "I feel the need to separate my freelance accounts from my personal accounts. Yes, you should. Should I start another savings account or a current account? Do yo"
+    }
+   ]
+  },
+  "rerank/minilm-l6 vs hybrid/selected": {
+   "worst": [
+    {
+     "query_id": "9644",
+     "query": "If early exercise is a bad idea, why American option is more expensive than European [duplicate]",
+     "delta": -0.6437928128919779,
+     "top_document": "Really all you need to know is that American style can be exercised at any point, European options cannot be exercised early. Read on if you want more detail.  "
+    },
+    {
+     "query_id": "5045",
+     "query": "Why are we taxed on revenue and companies on profit?",
+     "delta": -0.6131471927654584,
+     "top_document": "Corporations are taxed on their profits.  Multinational corporations can report their profits in any country they have operations, regardless of where they made"
+    },
+    {
+     "query_id": "11088",
+     "query": "Am I required to have a lawyer create / oversee creation of my will?",
+     "delta": -0.5693234419266069,
+     "top_document": "\"Generally, it would be an accountant. Specifically in the case of very \"\"private\"\" (or unorganized, which is even worse) person - forensic accountant. Since th"
+    }
+   ],
+   "best": [
+    {
+     "query_id": "10039",
+     "query": "Do individual investors use Google to obtain stock quotes?",
+     "delta": 0.7109351736821121,
+     "top_document": "I won't be able to model stock prices using this information.  The pros aren't likely to use Google as much. Even the casual investor is likely to have his own "
+    },
+    {
+     "query_id": "8017",
+     "query": "Purchasing ETFs when (pretty much) everything else is maxed out",
+     "delta": 0.6989700043360187,
+     "top_document": "Most ETFs are index funds, meaning you get built in diversification so that any one stock going down won't hurt the overall performance much. You can also get e"
+    },
+    {
+     "query_id": "3039",
+     "query": "Can increasing my tax withholding from my full-time job cover FICA taxes for my freelance work?",
+     "delta": 0.6989700043360187,
+     "top_document": "Technically you owe 'self-employment' taxes not FICA taxes because they are imposed under a different law, SECA. However, since SE taxes are by design exactly t"
+    }
+   ]
+  },
+  "rerank/minilm-l12 vs hybrid/selected": {
+   "worst": [
+    {
+     "query_id": "18",
+     "query": "1 EIN doing business under multiple business names",
+     "delta": -0.6437928128919779,
+     "top_document": "\"According to IRS Publication 1635, Understanding your EIN (PDF), under \"\"What is an EIN?\"\" on page 2: Caution: An EIN is for use in connection with your busine"
+    },
+    {
+     "query_id": "5045",
+     "query": "Why are we taxed on revenue and companies on profit?",
+     "delta": -0.6131471927654584,
+     "top_document": "If corporations are people, why do persons have to pay tax on their revenues (personal income) while corporations only pay tax on their profits (operating incom"
+    },
+    {
+     "query_id": "9644",
+     "query": "If early exercise is a bad idea, why American option is more expensive than European [duplicate]",
+     "delta": -0.6131471927654584,
+     "top_document": "\"According to the book of Hull, american and european calls on non-dividend paying stocks should have the same value. American puts, however, should be equals t"
+    }
+   ],
+   "best": [
+    {
+     "query_id": "10039",
+     "query": "Do individual investors use Google to obtain stock quotes?",
+     "delta": 0.7109351736821121,
+     "top_document": "I won't be able to model stock prices using this information.  The pros aren't likely to use Google as much. Even the casual investor is likely to have his own "
+    },
+    {
+     "query_id": "3039",
+     "query": "Can increasing my tax withholding from my full-time job cover FICA taxes for my freelance work?",
+     "delta": 0.6989700043360187,
+     "top_document": "Technically you owe 'self-employment' taxes not FICA taxes because they are imposed under a different law, SECA. However, since SE taxes are by design exactly t"
+    },
+    {
+     "query_id": "90",
+     "query": "Filing personal with 1099s versus business s-corp?",
+     "delta": 0.6666666666666667,
+     "top_document": "Depends whom the 1099 was issued to. If it was issued to your corporation - then its your corporation's income, not yours. Why would it go to your tax return? Y"
+    }
+   ]
+  },
+  "rerank/bge-reranker vs hybrid/selected": {
+   "worst": [
+    {
+     "query_id": "9556",
+     "query": "How does pre-market trading work?",
+     "delta": -0.7109351736821121,
+     "top_document": "Quoted from money.howstuffworks.com: NASDAQ has come up with an auction approach called the opening cross. Here's how it works. In the morning, a computer progr"
+    },
+    {
+     "query_id": "4827",
+     "query": "Are all financial advisors compensated in the same way?",
+     "delta": -0.6845351232142712,
+     "top_document": "In my experience financial advisors do not normally assist with budgeting and personal everyday finance. There certainly are people who do that, but you would n"
+    },
+    {
+     "query_id": "9644",
+     "query": "If early exercise is a bad idea, why American option is more expensive than European [duplicate]",
+     "delta": -0.6845351232142712,
+     "top_document": "\"An option is an instrument that gives you the \"\"right\"\" (but not the obligation) to do something (if you are long). An American option gives you more \"\"rights\""
+    }
+   ],
+   "best": [
+    {
+     "query_id": "8017",
+     "query": "Purchasing ETFs when (pretty much) everything else is maxed out",
+     "delta": 0.6989700043360187,
+     "top_document": "Most ETFs are index funds, meaning you get built in diversification so that any one stock going down won't hurt the overall performance much. You can also get e"
+    },
+    {
+     "query_id": "5085",
+     "query": "What is vested stock and yearly dividends?",
+     "delta": 0.6666666666666667,
+     "top_document": "Vesting As you may know a stock option is the right to acquire a given amount of stock at a given price.  Actually acquiring the stock is referred to as exercis"
+    },
+    {
+     "query_id": "6625",
+     "query": "What does a high theta mean for an option position?",
+     "delta": 0.6131471927654584,
+     "top_document": "Option prices consist of two parts: the intrinsic value (the difference between the strike and the current price of the stock) and a time premium, representing "
+    }
+   ]
+  },
+  "rerank/minilm-l6@ft vs hybrid/selected": {
+   "worst": [
+    {
+     "query_id": "9644",
+     "query": "If early exercise is a bad idea, why American option is more expensive than European [duplicate]",
+     "delta": -0.6437928128919779,
+     "top_document": "Really all you need to know is that American style can be exercised at any point, European options cannot be exercised early. Read on if you want more detail.  "
+    },
+    {
+     "query_id": "5045",
+     "query": "Why are we taxed on revenue and companies on profit?",
+     "delta": -0.6131471927654584,
+     "top_document": "Corporations are taxed on their profits.  Multinational corporations can report their profits in any country they have operations, regardless of where they made"
+    },
+    {
+     "query_id": "11088",
+     "query": "Am I required to have a lawyer create / oversee creation of my will?",
+     "delta": -0.5693234419266069,
+     "top_document": "\"Generally, it would be an accountant. Specifically in the case of very \"\"private\"\" (or unorganized, which is even worse) person - forensic accountant. Since th"
+    }
+   ],
+   "best": [
+    {
+     "query_id": "10039",
+     "query": "Do individual investors use Google to obtain stock quotes?",
+     "delta": 0.7109351736821121,
+     "top_document": "I won't be able to model stock prices using this information.  The pros aren't likely to use Google as much. Even the casual investor is likely to have his own "
+    },
+    {
+     "query_id": "8017",
+     "query": "Purchasing ETFs when (pretty much) everything else is maxed out",
+     "delta": 0.6989700043360187,
+     "top_document": "Most ETFs are index funds, meaning you get built in diversification so that any one stock going down won't hurt the overall performance much. You can also get e"
+    },
+    {
+     "query_id": "3039",
+     "query": "Can increasing my tax withholding from my full-time job cover FICA taxes for my freelance work?",
+     "delta": 0.6989700043360187,
+     "top_document": "Technically you owe 'self-employment' taxes not FICA taxes because they are imposed under a different law, SECA. However, since SE taxes are by design exactly t"
+    }
+   ]
+  }
+ }
+}

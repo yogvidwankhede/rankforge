@@ -1,0 +1,296 @@
+{
+ "dataset": "trec-covid",
+ "mean_term_overlap": 0.8607014738600416,
+ "unsolved_by_all": 0,
+ "hybrid_recall@100_below_1": 50,
+ "queries": 50,
+ "comparisons": {
+  "dense/minilm vs bm25": {
+   "wins": 18,
+   "ties": 1,
+   "losses": 31,
+   "term_overlap": {
+    "low": -0.01456814492779883,
+    "mid": -0.08481314978383796,
+    "high": -0.2194506019124479
+   },
+   "query_length": {
+    "low": -0.09344997648255637,
+    "mid": -0.12780627587318852,
+    "high": -0.08995845941558302
+   }
+  },
+  "hybrid/selected vs bm25": {
+   "wins": 41,
+   "ties": 2,
+   "losses": 7,
+   "term_overlap": {
+    "low": 0.3095523523467002,
+    "mid": 0.18247345339663945,
+    "high": 0.13570282695973945
+   },
+   "query_length": {
+    "low": 0.16822649236203788,
+    "mid": 0.26603025036725747,
+    "high": 0.19708245641216157
+   }
+  },
+  "rerank/minilm-l6 vs hybrid/selected": {
+   "wins": 25,
+   "ties": 12,
+   "losses": 13,
+   "term_overlap": {
+    "low": -0.011381517667398193,
+    "mid": 0.016446621923614565,
+    "high": 0.026015398598334297
+   },
+   "query_length": {
+    "low": 0.015719573861360137,
+    "mid": 0.01052582884006914,
+    "high": 0.0035113315002955857
+   }
+  },
+  "rerank/minilm-l12 vs hybrid/selected": {
+   "wins": 23,
+   "ties": 13,
+   "losses": 14,
+   "term_overlap": {
+    "low": -0.011235513936196461,
+    "mid": 0.024999093725721715,
+    "high": 0.019716115210295985
+   },
+   "query_length": {
+    "low": 0.02240952063238386,
+    "mid": 0.009001129878119836,
+    "high": 0.000966102569256392
+   }
+  },
+  "rerank/bge-reranker vs hybrid/selected": {
+   "wins": 19,
+   "ties": 14,
+   "losses": 17,
+   "term_overlap": {
+    "low": 0.0009909963664382054,
+    "mid": 0.033307689436539556,
+    "high": 0.012473844160467689
+   },
+   "query_length": {
+    "low": 0.03141107455792423,
+    "mid": 0.00299670769982462,
+    "high": 0.012357929177273408
+   }
+  }
+ },
+ "examples": {
+  "dense/minilm vs bm25": {
+   "worst": [
+    {
+     "query_id": "25",
+     "query": "which biomarkers predict the severe clinical course of 2019-nCOV infection?",
+     "delta": -0.8562761817653991,
+     "top_document": "High-throughput sequencing for confirmation of suspected 2019-nCoV infection identified by fluorescence quantitative polymerase chain reaction"
+    },
+    {
+     "query_id": "10",
+     "query": "has social distancing had an impact on slowing the spread of COVID-19?",
+     "delta": -0.6154769238802413,
+     "top_document": "COVID-19 and social distancing"
+    },
+    {
+     "query_id": "13",
+     "query": "what are the transmission routes of coronavirus?",
+     "delta": -0.6070864503357191,
+     "top_document": "Uncertainties about the transmission routes of 2019 novel coronavirus"
+    }
+   ],
+   "best": [
+    {
+     "query_id": "27",
+     "query": "what is known about those infected with Covid-19 but are asymptomatic?",
+     "delta": 0.5366717684605222,
+     "top_document": "Asymptomatic and Presymptomatic Infectors: Hidden Sources of COVID-19 Disease"
+    },
+    {
+     "query_id": "43",
+     "query": "How has the COVID-19 pandemic impacted violence in society, including violent crimes?",
+     "delta": 0.44456824702190273,
+     "top_document": "Trauma Does not Quarantine: Violence During the COVID-19 Pandemic"
+    },
+    {
+     "query_id": "41",
+     "query": "What are the impacts of COVID-19 among African-Americans that differ from the rest of the U.S. population?",
+     "delta": 0.3944255228202178,
+     "top_document": "COVID-19 and African Americans"
+    }
+   ]
+  },
+  "hybrid/selected vs bm25": {
+   "worst": [
+    {
+     "query_id": "5",
+     "query": "what drugs have been active against SARS-CoV or SARS-CoV-2 in animal studies?",
+     "delta": -0.27796152868253,
+     "top_document": "Search for SARS-CoV-2 inhibitors in currently approved drugs to tackle COVID-19 pandemia. Different treatments are currently used for clinical management of SAR"
+    },
+    {
+     "query_id": "34",
+     "query": "What are the longer-term complications of those who recover from COVID-19?",
+     "delta": -0.15757262481586098,
+     "top_document": "Long term complications and rehabilitation of COVID-19 patients.. With the ongoing pandemic of COVID-19 having caught the world almost unaware millions of peopl"
+    },
+    {
+     "query_id": "26",
+     "query": "what are the initial symptoms of Covid-19?",
+     "delta": -0.12961297702230384,
+     "top_document": "Longitudinal symptom dynamics of COVID-19 infection in primary care. Importance: Data regarding the clinical characteristics of COVID-19 infection is rapidly ac"
+    }
+   ],
+   "best": [
+    {
+     "query_id": "32",
+     "query": "Does SARS-CoV-2 have any subtypes, and if so what are they?",
+     "delta": 0.7917267193679838,
+     "top_document": "The global population of SARS-CoV-2 is composed of six major subtypes. The World Health Organization characterized the COVID-19 as a pandemic in March 2020, the"
+    },
+    {
+     "query_id": "47",
+     "query": "what are the health outcomes for children who contract COVID-19?",
+     "delta": 0.7257345305446319,
+     "top_document": "Coronavirus (COVID-19) infection in children at a specialist centre: outcome and implications of underlying high-risk comorbidities in a paediatric population. "
+    },
+    {
+     "query_id": "27",
+     "query": "what is known about those infected with Covid-19 but are asymptomatic?",
+     "delta": 0.64867454921811,
+     "top_document": "There are asymptomatic and pre-symptomatic patients infected with COVID-19. So what? Pandemic response implications. Abstract Asymptomatic but infectious people"
+    }
+   ]
+  },
+  "rerank/minilm-l6 vs hybrid/selected": {
+   "worst": [
+    {
+     "query_id": "8",
+     "query": "how has lack of testing availability led to underreporting of true incidence of Covid-19?",
+     "delta": -0.21009723596251206,
+     "top_document": "Covid-19: Lack of testing led to patients being discharged to care homes with virus, say auditors"
+    },
+    {
+     "query_id": "11",
+     "query": "what are the guidelines for triaging patients infected with coronavirus?",
+     "delta": -0.1569510160988941,
+     "top_document": "Endocrine surgery in the Coronavirus disease 2019 pandemic: Surgical Triage Guidelines. BACKGROUND: In the face of the COVID\u201019 pandemic, cancer care has had to"
+    },
+    {
+     "query_id": "19",
+     "query": "what type of hand sanitizer is needed to destroy Covid-19?",
+     "delta": -0.11247944069289151,
+     "top_document": "Sanitizer aerosol-driven ocular surface disease (SADOSD)-A COVID-19 repercussion?. Since the onset of the COVID-19 pandemic, there has been an advisory for regu"
+    }
+   ],
+   "best": [
+    {
+     "query_id": "26",
+     "query": "what are the initial symptoms of Covid-19?",
+     "delta": 0.2200142643039174,
+     "top_document": "A case of COVID-19 patient with the diarrhea as initial symptom and literature review. Summary Since Dec 2019, a cluster of pneumonia outbreak in Wuhan, Hubei p"
+    },
+    {
+     "query_id": "5",
+     "query": "what drugs have been active against SARS-CoV or SARS-CoV-2 in animal studies?",
+     "delta": 0.1853124562437134,
+     "top_document": "Identification of antiviral drug candidates against SARS-CoV-2 from FDA-approved drugs. COVID-19 is an emerging infectious disease and was recently declared as "
+    },
+    {
+     "query_id": "21",
+     "query": "what are the mortality rates overall and in specific populations",
+     "delta": 0.14720260630239035,
+     "top_document": "Global, regional, and national under-5 mortality, adult mortality, age-specific mortality, and life expectancy, 1970-2016: a systematic analysis for the Global "
+    }
+   ]
+  },
+  "rerank/minilm-l12 vs hybrid/selected": {
+   "worst": [
+    {
+     "query_id": "8",
+     "query": "how has lack of testing availability led to underreporting of true incidence of Covid-19?",
+     "delta": -0.20850873672131798,
+     "top_document": "Covid-19: Lack of testing led to patients being discharged to care homes with virus, say auditors"
+    },
+    {
+     "query_id": "19",
+     "query": "what type of hand sanitizer is needed to destroy Covid-19?",
+     "delta": -0.10070024515063047,
+     "top_document": "Sanitizer aerosol-driven ocular surface disease (SADOSD)-A COVID-19 repercussion?. Since the onset of the COVID-19 pandemic, there has been an advisory for regu"
+    },
+    {
+     "query_id": "17",
+     "query": "are there any clinical trials available for the coronavirus",
+     "delta": -0.07533027218065147,
+     "top_document": "Vaccines and Drug Therapeutics to Lock Down Novel Coronavirus Disease 2019 (COVID-19): A Systematic Review of Clinical Trials. The ongoing novel coronavirus dis"
+    }
+   ],
+   "best": [
+    {
+     "query_id": "5",
+     "query": "what drugs have been active against SARS-CoV or SARS-CoV-2 in animal studies?",
+     "delta": 0.21412901696822784,
+     "top_document": "Identification of antiviral drug candidates against SARS-CoV-2 from FDA-approved drugs. COVID-19 is an emerging infectious disease and was recently declared as "
+    },
+    {
+     "query_id": "26",
+     "query": "what are the initial symptoms of Covid-19?",
+     "delta": 0.20719201909359924,
+     "top_document": "A case of COVID-19 patient with the diarrhea as initial symptom and literature review. Summary Since Dec 2019, a cluster of pneumonia outbreak in Wuhan, Hubei p"
+    },
+    {
+     "query_id": "21",
+     "query": "what are the mortality rates overall and in specific populations",
+     "delta": 0.13542341076012931,
+     "top_document": "Estimating Lower Bounds for COVID-19 Mortality from Northern Italian Towns. For COVID-19 the Infection Fatality Rate or IFR - a crucial variable in epidemiologi"
+    }
+   ]
+  },
+  "rerank/bge-reranker vs hybrid/selected": {
+   "worst": [
+    {
+     "query_id": "49",
+     "query": "do individuals who recover from COVID-19 show sufficient immune response, including antibody levels and T-cell mediated immunity, to prevent re-infection?",
+     "delta": -0.09948014427678997,
+     "top_document": "Is reinfection possible after recovery from COVID-19?"
+    },
+    {
+     "query_id": "35",
+     "query": "What new public datasets are available related to COVID-19?",
+     "delta": -0.07674579890357669,
+     "top_document": "COVID-19 Datasets: A Survey and Future Challenges. In December 2019, a novel virus named as COVID-19 emerged in the city of Wuhan, China. In early 2020, the COV"
+    },
+    {
+     "query_id": "9",
+     "query": "how has COVID-19 affected Canada",
+     "delta": -0.0694312219367772,
+     "top_document": "Has the COVID-19 Pandemic Affected MPs\u2019 Representational Activities?. The COVID-19 pandemic has necessarily affected the operation of Canada's Parliament and, t"
+    }
+   ],
+   "best": [
+    {
+     "query_id": "5",
+     "query": "what drugs have been active against SARS-CoV or SARS-CoV-2 in animal studies?",
+     "delta": 0.20756121951106565,
+     "top_document": "Identification of antiviral drug candidates against SARS-CoV-2 from FDA-approved drugs. COVID-19 is an emerging infectious disease and was recently declared as "
+    },
+    {
+     "query_id": "33",
+     "query": "What vaccine candidates are being tested for Covid-19?",
+     "delta": 0.18163607274727933,
+     "top_document": "Vaccines and Drug Therapeutics to Lock Down Novel Coronavirus Disease 2019 (COVID-19): A Systematic Review of Clinical Trials. The ongoing novel coronavirus dis"
+    },
+    {
+     "query_id": "26",
+     "query": "what are the initial symptoms of Covid-19?",
+     "delta": 0.17526198511388186,
+     "top_document": "What do surgeons need to know about the digestive disorders and paraclinical abnormalities induced by COVID-19?. The symptoms associated with COVID-19 are mainl"
+    }
+   ]
+  }
+ }
+}

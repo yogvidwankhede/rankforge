@@ -31,6 +31,11 @@ loss with one BM25 hard negative per pair, temperature 0.05, batch 32, AdamW 2e-
 and the ms-marco-MiniLM-L-6 reranker (binary cross-entropy, 4 BM25 negatives per positive,
 batch 16, AdamW 1e-5, 3 epochs).
 
+Training inputs are truncated to 256 tokens (`finetune.train_max_length`); scoring and test
+runs use each model's own length. This was changed before any test run: at 512 tokens a
+bge-small training step needed about 35 GB of GPU memory on the 36 GB machine and took
+11-26 s, against 0.5 s at 256.
+
 ## Metrics
 nDCG@10 (primary), Recall@100, MRR@10. Gains are the qrel grades. A query with no relevant
 document is excluded. A document with the same id as the query is removed (ArguAna).
@@ -43,3 +48,13 @@ whole family at 0.05. Intervals are 95% paired bootstrap, not corrected.
 ## Approximate search
 Recall@10 of the index against exact inner-product search, with single-thread, one query
 at a time latency. Index build time and size are reported.
+
+## Deviations
+- Added after the test results were seen: paired tests of each reranker against the hybrid
+  list it reorders, and of each fine-tuned model against its untuned version
+  (`results/secondary.json`). The planned family only compares against BM25 and cannot say
+  whether reranking or fine-tuning helps. These get their own Holm correction and are
+  exploratory.
+- On NFCorpus and FiQA, dev kept the untrained weights (epoch 0), so the `@ft` rows there
+  repeat the untuned rows. They stay in the planned family, which makes its correction
+  slightly stricter.

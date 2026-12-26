@@ -1,0 +1,314 @@
+[
+ {
+  "dataset": "scifact",
+  "system": "rerank/minilm-l6",
+  "against": "hybrid/selected",
+  "delta": -0.043339817661592894,
+  "ci95": [
+   -0.065249388528555,
+   -0.021641405097289016
+  ],
+  "p": 0.00012999870001299986,
+  "p_holm": 0.0019499805001949979,
+  "significant": true
+ },
+ {
+  "dataset": "scifact",
+  "system": "rerank/minilm-l12",
+  "against": "hybrid/selected",
+  "delta": -0.03677269189234045,
+  "ci95": [
+   -0.05868763752802315,
+   -0.01525929410970695
+  ],
+  "p": 0.001149988500114999,
+  "p_holm": 0.013799862001379986,
+  "significant": true
+ },
+ {
+  "dataset": "scifact",
+  "system": "rerank/bge-reranker",
+  "against": "hybrid/selected",
+  "delta": -0.028331817409465,
+  "ci95": [
+   -0.04893084817760592,
+   -0.008434521200540826
+  ],
+  "p": 0.006309936900630994,
+  "p_holm": 0.06309936900630994,
+  "significant": false
+ },
+ {
+  "dataset": "scifact",
+  "system": "rerank/minilm-l6@ft",
+  "against": "hybrid/selected",
+  "delta": -0.007912466967243903,
+  "ci95": [
+   -0.02798619126829112,
+   0.011536348089209362
+  ],
+  "p": 0.42898571014289855,
+  "p_holm": 1.0,
+  "significant": false
+ },
+ {
+  "dataset": "scifact",
+  "system": "dense/minilm@ft",
+  "against": "dense/minilm",
+  "delta": 0.05971056237694794,
+  "ci95": [
+   0.038166857202025076,
+   0.08130457456410374
+  ],
+  "p": 9.99990000099999e-06,
+  "p_holm": 0.00023999760002399976,
+  "significant": true
+ },
+ {
+  "dataset": "scifact",
+  "system": "dense/bge-small@ft",
+  "against": "dense/bge-small",
+  "delta": 0.05770851966421431,
+  "ci95": [
+   0.03531113007585469,
+   0.08106637958222326
+  ],
+  "p": 9.99990000099999e-06,
+  "p_holm": 0.00023999760002399976,
+  "significant": true
+ },
+ {
+  "dataset": "scifact",
+  "system": "rerank/minilm-l6@ft",
+  "against": "rerank/minilm-l6",
+  "delta": 0.03542735069434899,
+  "ci95": [
+   0.019544458798287048,
+   0.05179469923502467
+  ],
+  "p": 9.99990000099999e-06,
+  "p_holm": 0.00023999760002399976,
+  "significant": true
+ },
+ {
+  "dataset": "nfcorpus",
+  "system": "rerank/minilm-l6",
+  "against": "hybrid/selected",
+  "delta": -0.004968648799896558,
+  "ci95": [
+   -0.013500973504719615,
+   0.0028104104391917153
+  ],
+  "p": 0.23451765482345177,
+  "p_holm": 1.0,
+  "significant": false
+ },
+ {
+  "dataset": "nfcorpus",
+  "system": "rerank/minilm-l12",
+  "against": "hybrid/selected",
+  "delta": -0.012504244296024036,
+  "ci95": [
+   -0.02199349328311425,
+   -0.0041501145320714024
+  ],
+  "p": 0.004959950400495995,
+  "p_holm": 0.05455945440545595,
+  "significant": false
+ },
+ {
+  "dataset": "nfcorpus",
+  "system": "rerank/bge-reranker",
+  "against": "hybrid/selected",
+  "delta": -0.017707748590908012,
+  "ci95": [
+   -0.028529042110874862,
+   -0.008079079219860886
+  ],
+  "p": 0.0005799942000579994,
+  "p_holm": 0.007539924600753992,
+  "significant": true
+ },
+ {
+  "dataset": "nfcorpus",
+  "system": "rerank/minilm-l6@ft",
+  "against": "hybrid/selected",
+  "delta": -0.004968648799896558,
+  "ci95": [
+   -0.013500973504719615,
+   0.0028104104391917153
+  ],
+  "p": 0.23451765482345177,
+  "p_holm": 1.0,
+  "significant": false
+ },
+ {
+  "dataset": "fiqa",
+  "system": "rerank/minilm-l6",
+  "against": "hybrid/selected",
+  "delta": -0.014046838326360833,
+  "ci95": [
+   -0.02523296750930174,
+   -0.002758916787963904
+  ],
+  "p": 0.015509844901550985,
+  "p_holm": 0.13958860411395888,
+  "significant": false
+ },
+ {
+  "dataset": "fiqa",
+  "system": "rerank/minilm-l12",
+  "against": "hybrid/selected",
+  "delta": -0.012071001654284097,
+  "ci95": [
+   -0.02343762157727763,
+   -0.0006588912507553725
+  ],
+  "p": 0.03585964140358596,
+  "p_holm": 0.25101748982510175,
+  "significant": false
+ },
+ {
+  "dataset": "fiqa",
+  "system": "rerank/bge-reranker",
+  "against": "hybrid/selected",
+  "delta": -0.024857809176895063,
+  "ci95": [
+   -0.03787190968056942,
+   -0.011889721577090735
+  ],
+  "p": 0.00015999840001599985,
+  "p_holm": 0.002239977600223998,
+  "significant": true
+ },
+ {
+  "dataset": "fiqa",
+  "system": "rerank/minilm-l6@ft",
+  "against": "hybrid/selected",
+  "delta": -0.014046838326360833,
+  "ci95": [
+   -0.02523296750930174,
+   -0.002758916787963904
+  ],
+  "p": 0.015509844901550985,
+  "p_holm": 0.13958860411395888,
+  "significant": false
+ },
+ {
+  "dataset": "arguana",
+  "system": "rerank/minilm-l6",
+  "against": "hybrid/selected",
+  "delta": -0.08132884295303344,
+  "ci95": [
+   -0.09505685506125797,
+   -0.06752064338759871
+  ],
+  "p": 9.99990000099999e-06,
+  "p_holm": 0.00023999760002399976,
+  "significant": true
+ },
+ {
+  "dataset": "arguana",
+  "system": "rerank/minilm-l12",
+  "against": "hybrid/selected",
+  "delta": -0.09192718529563898,
+  "ci95": [
+   -0.10755899694409911,
+   -0.07597606877369101
+  ],
+  "p": 9.99990000099999e-06,
+  "p_holm": 0.00023999760002399976,
+  "significant": true
+ },
+ {
+  "dataset": "arguana",
+  "system": "rerank/bge-reranker",
+  "against": "hybrid/selected",
+  "delta": -0.1266287961651984,
+  "ci95": [
+   -0.143040775807956,
+   -0.11004595429043557
+  ],
+  "p": 9.99990000099999e-06,
+  "p_holm": 0.00023999760002399976,
+  "significant": true
+ },
+ {
+  "dataset": "scidocs",
+  "system": "rerank/minilm-l6",
+  "against": "hybrid/selected",
+  "delta": -0.016506698854116736,
+  "ci95": [
+   -0.02098977608794104,
+   -0.012056763058096883
+  ],
+  "p": 9.99990000099999e-06,
+  "p_holm": 0.00023999760002399976,
+  "significant": true
+ },
+ {
+  "dataset": "scidocs",
+  "system": "rerank/minilm-l12",
+  "against": "hybrid/selected",
+  "delta": -0.015925605074555677,
+  "ci95": [
+   -0.020539344668232543,
+   -0.011256131906390304
+  ],
+  "p": 9.99990000099999e-06,
+  "p_holm": 0.00023999760002399976,
+  "significant": true
+ },
+ {
+  "dataset": "scidocs",
+  "system": "rerank/bge-reranker",
+  "against": "hybrid/selected",
+  "delta": -0.016819329216232026,
+  "ci95": [
+   -0.022194626990741522,
+   -0.011504298778204107
+  ],
+  "p": 9.99990000099999e-06,
+  "p_holm": 0.00023999760002399976,
+  "significant": true
+ },
+ {
+  "dataset": "trec-covid",
+  "system": "rerank/minilm-l6",
+  "against": "hybrid/selected",
+  "delta": 0.010047062998580492,
+  "ci95": [
+   -0.00939457420020203,
+   0.029845431772473396
+  ],
+  "p": 0.32839671603283965,
+  "p_holm": 1.0,
+  "significant": false
+ },
+ {
+  "dataset": "trec-covid",
+  "system": "rerank/minilm-l12",
+  "against": "hybrid/selected",
+  "delta": 0.01098877399573328,
+  "ci95": [
+   -0.00694240817900277,
+   0.0299196598812394
+  ],
+  "p": 0.2531174688253117,
+  "p_holm": 1.0,
+  "significant": false
+ },
+ {
+  "dataset": "trec-covid",
+  "system": "rerank/bge-reranker",
+  "against": "hybrid/selected",
+  "delta": 0.01565318330436205,
+  "ci95": [
+   -0.0012445939391374657,
+   0.03430168352088296
+  ],
+  "p": 0.0930590694093059,
+  "p_holm": 0.5583544164558354,
+  "significant": false
+ }
+]

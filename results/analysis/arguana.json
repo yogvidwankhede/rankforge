@@ -1,0 +1,296 @@
+{
+ "dataset": "arguana",
+ "mean_term_overlap": 0.2648620737876327,
+ "unsolved_by_all": 72,
+ "hybrid_recall@100_below_1": 19,
+ "queries": 1406,
+ "comparisons": {
+  "dense/minilm vs bm25": {
+   "wins": 691,
+   "ties": 433,
+   "losses": 282,
+   "term_overlap": {
+    "low": 0.2743615627005675,
+    "mid": 0.16893420185629468,
+    "high": 0.022357182824743346
+   },
+   "query_length": {
+    "low": 0.18258356514612153,
+    "mid": 0.1212016818226869,
+    "high": 0.16216579980935275
+   }
+  },
+  "hybrid/selected vs bm25": {
+   "wins": 890,
+   "ties": 411,
+   "losses": 105,
+   "term_overlap": {
+    "low": 0.3471282631284074,
+    "mid": 0.2838471765135514,
+    "high": 0.15532749327016768
+   },
+   "query_length": {
+    "low": 0.2917020378623562,
+    "mid": 0.25073692439149176,
+    "high": 0.244053151165518
+   }
+  },
+  "rerank/minilm-l6 vs hybrid/selected": {
+   "wins": 279,
+   "ties": 509,
+   "losses": 618,
+   "term_overlap": {
+    "low": -0.03424393232491998,
+    "mid": -0.08443988649312394,
+    "high": -0.12539667129551793
+   },
+   "query_length": {
+    "low": -0.0769195068546413,
+    "mid": -0.0951308598182193,
+    "high": -0.07191609235554139
+   }
+  },
+  "rerank/minilm-l12 vs hybrid/selected": {
+   "wins": 310,
+   "ties": 464,
+   "losses": 632,
+   "term_overlap": {
+    "low": 0.0051344818788153085,
+    "mid": -0.09941157910801585,
+    "high": -0.18169586308797725
+   },
+   "query_length": {
+    "low": -0.07692215461424871,
+    "mid": -0.08792066500283086,
+    "high": -0.11097935924200446
+   }
+  },
+  "rerank/bge-reranker vs hybrid/selected": {
+   "wins": 298,
+   "ties": 400,
+   "losses": 708,
+   "term_overlap": {
+    "low": -0.004359435656081378,
+    "mid": -0.13537957517903157,
+    "high": -0.24038993873205342
+   },
+   "query_length": {
+    "low": -0.14823358916258647,
+    "mid": -0.1227435929870532,
+    "high": -0.10887134397454694
+   }
+  }
+ },
+ "examples": {
+  "dense/minilm vs bm25": {
+   "worst": [
+    {
+     "query_id": "test-culture-mmciahbans-con01a",
+     "query": "Personal autonomy  Like many other debates, this simply boils down to personal autonomy. Individuals should be free to take actions, even ones harmful to them as long as they do not harm others, at least not without good reason. Thus things that are almost entirely harmful such as smoking are allowe",
+     "delta": -1.0,
+     "top_document": "Smoking is a choice of lifestyle the government should not intervene with  Freedom of choice is what differentiates democracies from dictatorships, autocracies "
+    },
+    {
+     "query_id": "test-international-bldimehbn-pro01a",
+     "query": "Broadcasters almost never show scenes of torture or torment because they know this will cause offence, the same principle should apply here.  Journalists and editors use their judgement all the time on what is acceptable to print or broadcast. Expletives [1] or graphic images of violence or sex are ",
+     "delta": -1.0,
+     "top_document": "The state owes a duty of protection to victims, victims\u2019 families, and those accused of committing crimes  Victims of violent crimes and their families face an "
+    },
+    {
+     "query_id": "test-international-epdlhfcefp-pro01a",
+     "query": "The EU has already been unifying on multiple fronts, this is just a step in the same direction.  The EU has slowly been building up its own common military framework, with the UK and France leading the effort to pool European military capacity. In addition, the EU itself has created new institutiona",
+     "delta": -1.0,
+     "top_document": "europe politics defence leadership house favours common eu foreign policy. One should not forget that a uniting Europe in itself has been a very bold undertakin"
+    }
+   ],
+   "best": [
+    {
+     "query_id": "test-society-mmcpsgfhbf-pro02a",
+     "query": "Porn is inherently dehumanising  Pornography necessarily objectifies people: it presents a sexual desire, an urge, which is immediately attended by another person, often performing acts which we would find demeaning, until the original urge is satisfied. The use of others for pleasure treats them as",
+     "delta": 1.0,
+     "top_document": "media modern culture pornography society gender family house believes feminist. Pornography does not objectify people, for they are portrayed as acting. Objects"
+    },
+    {
+     "query_id": "test-society-ghbgqeaaems-pro01a",
+     "query": "Gender equality is based on fundamental human rights endorsed by the EU which needs to be addressed  Gender equality at the workplace is an important principle that businesses should follow. If we consider men and women to be equal then they should be equally represented at the top levels of politic",
+     "delta": 1.0,
+     "top_document": "gender house believes gender quotas eu are advantageous economies member states. Gender equality comes from the society. Businesses operate in a different way t"
+    },
+    {
+     "query_id": "test-science-nsihwbtiss-pro03a",
+     "query": "Acting as a warning signal for children at risk.  It is very difficult for a child to realize that he is being groomed; they are unlikely to know the risk1. After all, a teacher is regarded as a trusted adult. But, if the child is aware that private electronic contact between teachers and students i",
+     "delta": 1.0,
+     "top_document": "n science internet house would ban teachers interacting students social. Even assuming the child already knows about the law and therefore that online contact w"
+    }
+   ]
+  },
+  "hybrid/selected vs bm25": {
+   "worst": [
+    {
+     "query_id": "test-politics-dhwem-pro05a",
+     "query": "PMCs provide a service that may be otherwise unavailable.  Many nation states have achieved sufficient unity to rely on their own armies but for those which cant, mercenary forces provide an invaluable and possibly only mode of protection and security. British Foreign Secretary Jack Straw believes t",
+     "delta": -1.0,
+     "top_document": "defence house would employ mercenaries. PMCs have an interest in conflict.  ncreased reliance on mercenaries is destabilising in the long term. It allows invade"
+    },
+    {
+     "query_id": "test-international-siacphbnt-con04a",
+     "query": "Technology has only benefited private companies.  Ultimately, technology, its provision, distribution, and function, is based on a business model. Profits are sought and losers emerge. The technology hype has attracted global technology giants, ranging from IBM to Google \u2013 a key issue as to whether ",
+     "delta": -0.6989700043360187,
+     "top_document": "ss international africa computers phones house believes new technologies. Such platforms are known, and accessible, by a minority within Africa - limiting who b"
+    },
+    {
+     "query_id": "test-environment-assgbatj-pro03a",
+     "query": "It isn\u2019t necessary  We don\u2019t know how we will be able to develop new drugs without animal testing until we end it. We now know how most chemicals work, and computer simulations of chemicals are very good.[6] Experimenting on tissue can show how drugs work, without the need for actual animals. Even s",
+     "delta": -0.6309297535714575,
+     "top_document": "animals philosophy ethics science science general house would ban animal. Research can be done effectively without experimenting on living creature  As experime"
+    }
+   ],
+   "best": [
+    {
+     "query_id": "test-sport-otshwbe2uuyt-con05a",
+     "query": "Europe needs to prevent Russian influence in Ukraine  If Europe shuns Ukraine then Yanukovych has an obvious alternative he can turn to; Russia. Putin, the newly re-elected President of Russia, is holding out the option of a customs union with Ukraine which Yanukovych despite initially rejecting [1]",
+     "delta": 1.0,
+     "top_document": "olympics team sports house would boycott euro 2012 ukraine unless yulia timoshenko. Russian influence in Ukraine is not a real concern. Given the possibility of"
+    },
+    {
+     "query_id": "test-society-ghbgqeaaems-pro01a",
+     "query": "Gender equality is based on fundamental human rights endorsed by the EU which needs to be addressed  Gender equality at the workplace is an important principle that businesses should follow. If we consider men and women to be equal then they should be equally represented at the top levels of politic",
+     "delta": 1.0,
+     "top_document": "gender house believes gender quotas eu are advantageous economies member states. Gender equality comes from the society. Businesses operate in a different way t"
+    },
+    {
+     "query_id": "test-science-wsihwclscaaw-pro03a",
+     "query": "Currently there is no way to legally respond to cyber attacks by other states  Currently international law on how a state can respond to cyber attacks by another state is lacking: it only covers cyber attacks during armed conflicts or those are tantamount to an armed conflict [15]. An attacked state",
+     "delta": 1.0,
+     "top_document": "warpeace science internet house would consider large scale cyber attack act war. While a modification to international law is needed in terms of acknowledging t"
+    }
+   ]
+  },
+  "rerank/minilm-l6 vs hybrid/selected": {
+   "worst": [
+    {
+     "query_id": "test-digital-freedoms-aihbiahr-con01a",
+     "query": "Human rights are dependent upon the state  There is clearly not universal or even widespread acceptance of the idea that internet access should be a human right. Human rights are dependent upon the state, the desires of the community, and that depends upon the state\u2019s socio economic context. [1] The",
+     "delta": -0.7109351736821121,
+     "top_document": "In July 2012, The United Nations Human Rights Council endorsed a resolution upholding the principle of freedom of expression and information on the internet. In"
+    },
+    {
+     "query_id": "test-free-speech-debate-radhbsshr-pro01a",
+     "query": "Artistic Freedom  A core principle of art is that it should be free from any form of inhibition, as the particular artwork is an expression of the particular views and ideals of the artist. The subject matter in many instances is their own choice; therefore they have the right to say what they want ",
+     "delta": -0.7109351736821121,
+     "top_document": "reputation and defamation house believes spear should have remained. Pluralism and Political Interference  The removal of \u2018The Spear\u2019 from the Goodman Gallery a"
+    },
+    {
+     "query_id": "test-health-hgwhwbjfs-con02a",
+     "query": "Targeting schools will be an ineffective strategy.  Schools may seem like a perfect place to effect behavioral change in youth, since 95% of young people are enrolled in schools. [1]  But what researchers find is that changing the choices we have available does not necessarily lead to any behavioral",
+     "delta": -0.7109351736821121,
+     "top_document": "health general weight house would ban junk food schools. Schools are the best place to create lasting lifestyle changes.  Schools are playing an increasingly fo"
+    }
+   ],
+   "best": [
+    {
+     "query_id": "test-international-appghblsba-con01a",
+     "query": "Annexation is not needed where there is already extensive cooperation between the countries  Lesotho and South Africa already cooperate on a wide variety of issues. If we look at the example of the law system; the two systems are almost the same and all but one of the Justices on the Court of Appeal",
+     "delta": 0.6989700043360187,
+     "top_document": "africa politics politics general house believes lesotho should be annexed. Assuming the two countries are so well integrated, there should be no reason for not "
+    },
+    {
+     "query_id": "test-education-pshhghwpba0-pro02a",
+     "query": "Schools are best places to ensure good nutrition  Education is universal from 5 or 6 to 16 years old in most countries, 58% of children worldwide attend secondary school, [1] with even poor countries providing education for all from 5 to 12 years old. As a result giving breakfast at school will mean",
+     "delta": 0.6989700043360187,
+     "top_document": "primary secondary health health general house would provide breakfast all 0. Schools already have enough pressures just to educate their students, they do not n"
+    },
+    {
+     "query_id": "test-science-ciidfaihwc-pro04a",
+     "query": "As an extensive form of media, the Internet should be subject to regulation just as other forms of media are.  Under the status quo, states already regulate other forms of media that could be used malevolently. Newspapers and books are subject to censorship [1] , and mediums such as television, film",
+     "delta": 0.6845351232142712,
+     "top_document": "censorship ip internet digital freedoms access information house would censor. Any information from television or newspapers has already been regulated, so it i"
+    }
+   ]
+  },
+  "rerank/minilm-l12 vs hybrid/selected": {
+   "worst": [
+    {
+     "query_id": "test-culture-mmctyshwbcp-pro02a",
+     "query": "performers are at risk of exploitation  Children are generally considered to be too young to make important decisions for themselves, and so decision-making falls to parents, teachers, etc. For child performers, there are additional decision-makers: their agents. Since agents benefit financially fro",
+     "delta": -0.7109351736821121,
+     "top_document": "media modern culture television youth sport house would ban child performers. Allowing children to perform pushes them to grow up too soon  Child performers are"
+    },
+    {
+     "query_id": "test-health-dhgsshbesbc-pro03a",
+     "query": "It\u2019s in the interests of co-workers  It\u2019s in the interests of other workers. The possibility of transmission, while very unlikely, is real and one they have a right to know about so as to be able to guard against it. While most of the time it will not be problem as transmission requires a transfer o",
+     "delta": -0.7109351736821121,
+     "top_document": "disease health general sex sexuality house believes employees should be compelled. It\u2019s in the interests of employees  It\u2019s in the interests of the HIV positive"
+    },
+    {
+     "query_id": "test-health-dhiacihwph-pro03a",
+     "query": "Reduce the prominence of bad and fake drugs  The increased availability of high quality generic drugs will reduce the numbers of bad and fake pharmaceuticals on the markets. The cost of patented drugs has forced many to search for other options. This is exploited by the billion dollar global counter",
+     "delta": -0.7109351736821121,
+     "top_document": "disease healthcare international africa censorship ip house would produce high. Dominance of generic drugs will reduce reinvestment and innovation in donating c"
+    }
+   ],
+   "best": [
+    {
+     "query_id": "test-international-appghblsba-con01a",
+     "query": "Annexation is not needed where there is already extensive cooperation between the countries  Lesotho and South Africa already cooperate on a wide variety of issues. If we look at the example of the law system; the two systems are almost the same and all but one of the Justices on the Court of Appeal",
+     "delta": 0.6989700043360187,
+     "top_document": "africa politics politics general house believes lesotho should be annexed. Assuming the two countries are so well integrated, there should be no reason for not "
+    },
+    {
+     "query_id": "test-religion-wcprrgrhbmi-pro02a",
+     "query": "There is always a risk associated with surgery and taking such a risk for no particular reason is irresponsible  A report by the Royal Dutch Medical Association noted that there was not a single medical body in the world that could point, categorically to a medical need for circumcision of infants. ",
+     "delta": 0.6845351232142712,
+     "top_document": "w crime policing religion religion general religions house believes male infant. There are, of course, risks in any medical procedure. However circumcision rema"
+    },
+    {
+     "query_id": "test-philosophy-npegiepp-pro04a",
+     "query": "Neo-functionalism provides a good starting point for EU analysis.  Neo-functionalism is an accessible theory which provides a good starting point for analysis. As a theory it has the advantages of being able to predict the outcome of integration and clearly explains which actors must be studied in o",
+     "delta": 0.6845351232142712,
+     "top_document": "nomic policy economy general international europe philosophy political. Neo-functionalism is too simple, it does not account for external forces well, as some s"
+    }
+   ]
+  },
+  "rerank/bge-reranker vs hybrid/selected": {
+   "worst": [
+    {
+     "query_id": "test-culture-mmctghwbsa-con03a",
+     "query": "Any changes in advertising should come from businesses themselves rather than through banning.  Banning requires a legal framework and enforcement mechanism. External organizations interfere with the ability of business to conduct business. Should the social cultural environment change, businesses a",
+     "delta": -0.7109351736821121,
+     "top_document": "media modern culture television gender house would ban sexist advertising. Individuals have a choice and right to respond to ads and their meaning.  Consumers h"
+    },
+    {
+     "query_id": "test-digital-freedoms-efsappgdfp-pro02a",
+     "query": "You are not going to be arrested because the government has access to your communications  Clearly much of the time you really do have nothing to worry about when it comes to intelligence agencies having information about you. People are not regularly arrested without just cause and we have little e",
+     "delta": -0.7109351736821121,
+     "top_document": "e free speech and privacy politics government digital freedoms privacy. No one will ever actually look at the information  If the concern is privacy then there "
+    },
+    {
+     "query_id": "test-digital-freedoms-eifdfaihs-pro01a",
+     "query": "Privacy  This was the clinching argument in the Dutch example. Labour MP Martijn van Dam, one of the bill\u2019s co-authors said that Dutch ISP KPN was similar to \u201ca postal worker who delivers a letter, looks to see what\u2019s in it and then claims he hasn\u2019t read it. It is simply a basic principle of the Int",
+     "delta": -0.7109351736821121,
+     "top_document": "e internet freedom politics government digital freedoms freedom. With the government as final decision-maker, at least the citizens and consumers have some say "
+    }
+   ],
+   "best": [
+    {
+     "query_id": "test-society-mmcpsgfhbf-pro03a",
+     "query": "Pornography fuels unreachable ideals  Pornography presents a distorted perception of people, sexuality, and relationships, which has a further effect on a broader societal level. It promotes unreachable ideals of how both women and men should be in bed, and pushes both in the direction of what is id",
+     "delta": 0.7109351736821121,
+     "top_document": "media modern culture pornography society gender family house believes feminist. Women may indeed be harmed through these ideals. However, all forms of media, fa"
+    },
+    {
+     "query_id": "test-law-sdiflhrdffe-pro02a",
+     "query": "Democracies have an obligation to shield these people and to encourage further dissent  The universality of human rights, of the freedom of speech and of due process is all touted as crucial by the world\u2019s democracies. Democratic countries are frequently vocal on the subject of liberty, on the super",
+     "delta": 0.7109351736821121,
+     "top_document": "speech debate internet freedom law human rights digital freedoms freedom expression. A democracy\u2019s first duty must always be to the citizens that elect it, not "
+    },
+    {
+     "query_id": "test-international-epglghbni-con02a",
+     "query": "The majority of the inhabitants of Northern Ireland do not support unification  The Good Friday agreement affirmed \u201cThat if, in the future, the people of the island of Ireland exercise their right of self-determination \u2026 to bring about a united Ireland, it will be a binding obligation on both Govern",
+     "delta": 0.7109351736821121,
+     "top_document": "europe politics government local government house believes northern ireland. It is highly probable that opinion will shift. Current statistics reflect the fact "
+    }
+   ]
+  }
+ }
+}

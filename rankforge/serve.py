@@ -15,7 +15,7 @@ class Engine:
     """lexical(query) and dense(query) return ranked doc ids; rerank(query, ids) returns
     {id: score}."""
 
-    def __init__(self, docs, lexical, dense, rerank, depth=30):
+    def __init__(self, docs, lexical, dense, rerank, depth=10):
         self.docs, self.lexical, self.dense, self.rerank = docs, lexical, dense, rerank
         self.depth = depth
 

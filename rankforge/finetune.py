@@ -6,6 +6,14 @@ from .dense import top_k
 from .pipeline import CACHE, apply_rerank, cross_encoder, encode, mean_ndcg, pair_scores, ranked
 
 
+def release_memory():
+    """Return cached GPU memory between training and scoring (Apple MPS only)."""
+    import torch
+
+    if torch.backends.mps.is_available():
+        torch.mps.empty_cache()
+
+
 def pairs_with_negatives(corpus, queries, qrels, negatives, seed=SEED):
     """(query, positive, [hard negatives]) using unjudged BM25 results as negatives."""
     rng = random.Random(seed)
@@ -41,6 +49,9 @@ def train_encoder(corpus, key, queries, train, dev):
     history = [score()]
     model.save(str(out))
     optimizer = torch.optim.AdamW(model.parameters(), lr=cfg["lr"])
+    # training steps use shorter inputs (memory); scoring and saving keep the model's own length
+    full_length = model.max_seq_length
+    train_length = min(full_length, CONFIG["finetune"]["train_max_length"])
 
     def embed(texts):
         features = {k: v.to(model.device) if hasattr(v, "to") else v
@@ -49,6 +60,7 @@ def train_encoder(corpus, key, queries, train, dev):
 
     for _ in range(epochs):
         model.train()
+        model.max_seq_length = train_length
         random.Random(SEED + len(history)).shuffle(examples)
         for start in range(0, len(examples), batch):
             chunk = examples[start:start + batch]
@@ -66,6 +78,8 @@ def train_encoder(corpus, key, queries, train, dev):
             loss.backward()
             optimizer.step()
             optimizer.zero_grad()
+        model.max_seq_length = full_length
+        release_memory()
         history.append(score())
         if history[-1] > max(history[:-1]):
             model.save(str(out))
@@ -104,7 +118,8 @@ def train_reranker(corpus, queries, train, dev, candidates):
             chunk = examples[start:start + batch]
             inputs = tokenizer([queries[q] for q, _, _ in chunk],
                                [corpus.docs[d] for _, d, _ in chunk], padding=True,
-                               truncation=True, max_length=512,
+                               truncation=True,
+                               max_length=CONFIG["finetune"]["train_max_length"],
                                return_tensors="pt").to(network.device)
             labels = torch.tensor([y for _, _, y in chunk], device=network.device)
             loss = torch.nn.functional.binary_cross_entropy_with_logits(
@@ -112,6 +127,7 @@ def train_reranker(corpus, queries, train, dev, candidates):
             loss.backward()
             optimizer.step()
             optimizer.zero_grad()
+        release_memory()
         history.append(score())
         if history[-1] > max(history[:-1]):
             model.save_pretrained(str(out))
