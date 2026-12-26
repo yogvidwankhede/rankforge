@@ -1,0 +1,45 @@
+{
+ "minilm": {
+  "train_pairs": 6000,
+  "dev_ndcg@10_by_epoch": [
+   0.30216277110514295,
+   0.27917134282874406,
+   0.28776480324781273,
+   0.2985705027417962
+  ],
+  "best_epoch": 0
+ },
+ "bge-small": {
+  "train_pairs": 6000,
+  "dev_ndcg@10_by_epoch": [
+   0.3284677489697998,
+   0.3115975299707441,
+   0.32178554336655335,
+   0.32518078861207805
+  ],
+  "best_epoch": 0
+ },
+ "reranker": {
+  "train_pairs": 14281,
+  "dev_ndcg@10_by_epoch": [
+   0.331926174949208,
+   0.20367721381196618,
+   0.22194555920598513,
+   0.21386789861209568
+  ],
+  "best_epoch": 0
+ },
+ "environment": {
+  "commit": "5137ef1",
+  "seed": 0,
+  "python": "3.12.15",
+  "machine": "Darwin arm64",
+  "packages": {
+   "torch": "2.16.0",
+   "transformers": "5.27.1",
+   "sentence-transformers": "6.3.0",
+   "datasets": "5.2.0",
+   "numpy": "2.5.5"
+  }
+ }
+}
