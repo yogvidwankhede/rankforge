@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="432" viewBox="0 0 720 432" role="img" aria-label="Change in nDCG@10 from reranking, by dataset" font-family="system-ui, -apple-system, sans-serif">
+<rect width="720" height="432" fill="#ffffff"/>
+<text x="16.0" y="24.0" font-size="15" fill="#191919" text-anchor="start">Reranking the hybrid list: change in test nDCG@10</text>
+<text x="16.0" y="42.0" font-size="12" fill="#666666" text-anchor="start">Dot: mean difference. Bar: 95% paired bootstrap interval.</text>
+<circle cx="400.0" cy="56.0" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>MiniLM-L6</title></circle>
+<text x="409.0" y="60.0" font-size="12" fill="#666666" text-anchor="start">MiniLM-L6</text>
+<circle cx="500.0" cy="56.0" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>MiniLM-L12</title></circle>
+<text x="509.0" y="60.0" font-size="12" fill="#666666" text-anchor="start">MiniLM-L12</text>
+<circle cx="600.0" cy="56.0" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>bge-reranker</title></circle>
+<text x="609.0" y="60.0" font-size="12" fill="#666666" text-anchor="start">bge-reranker</text>
+<line x1="110.0" y1="74.0" x2="110.0" y2="386.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="110.0" y="402.0" font-size="12" fill="#666666" text-anchor="middle">-0.15</text>
+<line x1="257.5" y1="74.0" x2="257.5" y2="386.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="257.5" y="402.0" font-size="12" fill="#666666" text-anchor="middle">-0.10</text>
+<line x1="405.0" y1="74.0" x2="405.0" y2="386.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="405.0" y="402.0" font-size="12" fill="#666666" text-anchor="middle">-0.05</text>
+<line x1="552.5" y1="74.0" x2="552.5" y2="386.0" stroke="#666666" stroke-width="1"/>
+<text x="552.5" y="402.0" font-size="12" fill="#666666" text-anchor="middle">0</text>
+<line x1="700.0" y1="74.0" x2="700.0" y2="386.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="700.0" y="402.0" font-size="12" fill="#666666" text-anchor="middle">+0.05</text>
+<text x="16.0" y="104.0" font-size="13" fill="#191919" text-anchor="start">scifact</text>
+<line x1="360.0" y1="87.0" x2="488.7" y2="87.0" stroke="#257de0" stroke-width="2"/>
+<circle cx="424.6" cy="87.0" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>scifact MiniLM-L6: -0.043 (-0.065 to -0.022)</title></circle>
+<line x1="379.4" y1="100.0" x2="507.5" y2="100.0" stroke="#f47230" stroke-width="2"/>
+<circle cx="444.0" cy="100.0" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>scifact MiniLM-L12: -0.037 (-0.059 to -0.015)</title></circle>
+<line x1="408.2" y1="113.0" x2="527.6" y2="113.0" stroke="#00b894" stroke-width="2"/>
+<circle cx="468.9" cy="113.0" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>scifact bge-reranker: -0.028 (-0.049 to -0.008)</title></circle>
+<text x="16.0" y="156.0" font-size="13" fill="#191919" text-anchor="start">nfcorpus</text>
+<line x1="512.7" y1="139.0" x2="560.8" y2="139.0" stroke="#257de0" stroke-width="2"/>
+<circle cx="537.8" cy="139.0" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>nfcorpus MiniLM-L6: -0.005 (-0.014 to +0.003)</title></circle>
+<line x1="487.6" y1="152.0" x2="540.3" y2="152.0" stroke="#f47230" stroke-width="2"/>
+<circle cx="515.6" cy="152.0" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>nfcorpus MiniLM-L12: -0.013 (-0.022 to -0.004)</title></circle>
+<line x1="468.3" y1="165.0" x2="528.7" y2="165.0" stroke="#00b894" stroke-width="2"/>
+<circle cx="500.3" cy="165.0" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>nfcorpus bge-reranker: -0.018 (-0.029 to -0.008)</title></circle>
+<text x="16.0" y="208.0" font-size="13" fill="#191919" text-anchor="start">fiqa</text>
+<line x1="478.1" y1="191.0" x2="544.4" y2="191.0" stroke="#257de0" stroke-width="2"/>
+<circle cx="511.1" cy="191.0" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>fiqa MiniLM-L6: -0.014 (-0.025 to -0.003)</title></circle>
+<line x1="483.4" y1="204.0" x2="550.6" y2="204.0" stroke="#f47230" stroke-width="2"/>
+<circle cx="516.9" cy="204.0" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>fiqa MiniLM-L12: -0.012 (-0.023 to -0.001)</title></circle>
+<line x1="440.8" y1="217.0" x2="517.4" y2="217.0" stroke="#00b894" stroke-width="2"/>
+<circle cx="479.2" cy="217.0" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>fiqa bge-reranker: -0.025 (-0.038 to -0.012)</title></circle>
+<text x="16.0" y="260.0" font-size="13" fill="#191919" text-anchor="start">arguana</text>
+<line x1="272.1" y1="243.0" x2="353.3" y2="243.0" stroke="#257de0" stroke-width="2"/>
+<circle cx="312.6" cy="243.0" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>arguana MiniLM-L6: -0.081 (-0.095 to -0.068)</title></circle>
+<line x1="235.2" y1="256.0" x2="328.4" y2="256.0" stroke="#f47230" stroke-width="2"/>
+<circle cx="281.3" cy="256.0" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>arguana MiniLM-L12: -0.092 (-0.108 to -0.076)</title></circle>
+<line x1="130.5" y1="269.0" x2="227.9" y2="269.0" stroke="#00b894" stroke-width="2"/>
+<circle cx="178.9" cy="269.0" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>arguana bge-reranker: -0.127 (-0.143 to -0.110)</title></circle>
+<text x="16.0" y="312.0" font-size="13" fill="#191919" text-anchor="start">scidocs</text>
+<line x1="490.6" y1="295.0" x2="516.9" y2="295.0" stroke="#257de0" stroke-width="2"/>
+<circle cx="503.8" cy="295.0" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>scidocs MiniLM-L6: -0.017 (-0.021 to -0.012)</title></circle>
+<line x1="491.9" y1="308.0" x2="519.3" y2="308.0" stroke="#f47230" stroke-width="2"/>
+<circle cx="505.5" cy="308.0" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>scidocs MiniLM-L12: -0.016 (-0.021 to -0.011)</title></circle>
+<line x1="487.0" y1="321.0" x2="518.6" y2="321.0" stroke="#00b894" stroke-width="2"/>
+<circle cx="502.9" cy="321.0" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>scidocs bge-reranker: -0.017 (-0.022 to -0.012)</title></circle>
+<text x="16.0" y="364.0" font-size="13" fill="#191919" text-anchor="start">trec-covid</text>
+<line x1="524.8" y1="347.0" x2="640.5" y2="347.0" stroke="#257de0" stroke-width="2"/>
+<circle cx="582.1" cy="347.0" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>trec-covid MiniLM-L6: +0.010 (-0.009 to +0.030)</title></circle>
+<line x1="532.0" y1="360.0" x2="640.8" y2="360.0" stroke="#f47230" stroke-width="2"/>
+<circle cx="584.9" cy="360.0" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>trec-covid MiniLM-L12: +0.011 (-0.007 to +0.030)</title></circle>
+<line x1="548.8" y1="373.0" x2="653.7" y2="373.0" stroke="#00b894" stroke-width="2"/>
+<circle cx="598.7" cy="373.0" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>trec-covid bge-reranker: +0.016 (-0.001 to +0.034)</title></circle>
+<text x="405.0" y="420.0" font-size="12" fill="#666666" text-anchor="middle">left of 0: reranking made the ranking worse</text>
+</svg>

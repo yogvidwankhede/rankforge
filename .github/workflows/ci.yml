@@ -10,3 +10,8 @@ jobs:
       - run: pip install -r requirements-ci.txt ruff
       - run: ruff check --line-length 100 .
       - run: python -m unittest discover -s tests -t . -v
+      - name: Committed tables and figures match the committed results
+        run: |
+          python -m rankforge.report
+          python -m rankforge.figures
+          git diff --exit-code results/tables.md docs/figures

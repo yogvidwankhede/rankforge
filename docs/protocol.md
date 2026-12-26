@@ -48,3 +48,13 @@ whole family at 0.05. Intervals are 95% paired bootstrap, not corrected.
 ## Approximate search
 Recall@10 of the index against exact inner-product search, with single-thread, one query
 at a time latency. Index build time and size are reported.
+
+## Deviations
+- Added after the test results were seen: paired tests of each reranker against the hybrid
+  list it reorders, and of each fine-tuned model against its untuned version
+  (`results/secondary.json`). The planned family only compares against BM25 and cannot say
+  whether reranking or fine-tuning helps. These get their own Holm correction and are
+  exploratory.
+- On NFCorpus and FiQA, dev kept the untrained weights (epoch 0), so the `@ft` rows there
+  repeat the untuned rows. They stay in the planned family, which makes its correction
+  slightly stricter.

@@ -57,7 +57,7 @@ class Reproduce(unittest.TestCase):
         self.assertLess(order.index("run dev scifact"), order.index("run select"))
         self.assertLess(order.index("run select"), order.index("run test scifact"))
         self.assertNotIn("run train trec-covid", order)
-        self.assertEqual("report", order[-1])
+        self.assertEqual(["report", "figures"], order[-2:])
 
 
 if __name__ == "__main__":

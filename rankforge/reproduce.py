@@ -23,7 +23,7 @@ def stages(datasets, ann_dataset="trec-covid"):
     out += [["run", "test", d] for d in datasets]
     out += [["analyze", d] for d in datasets]
     out += [["ann_bench", ann_dataset]] if ann_dataset in datasets else []
-    return out + [["report"]]
+    return out + [["report"], ["figures"]]
 
 
 def main():
