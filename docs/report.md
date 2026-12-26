@@ -25,6 +25,10 @@ listed at its end.
 Every dataset and model revision is pinned in `configs/default.json`. Per-query scores are in
 `results/test/` and the top 20 documents per system and query in `results/runs/`.
 
+A rerun of SciFact from a fresh clone on the same machine (`python -m rankforge.reproduce
+--datasets scifact`, fine-tuning included) gave the same test nDCG@10 to three decimals for all
+13 systems. The other five datasets were run once.
+
 ## Results
 Full tables, including Recall@100, MRR@10, latency and every test against BM25, are in
 [results/tables.md](../results/tables.md).
