@@ -87,7 +87,8 @@ agreement with exact search, over only 50 queries. The effect on nDCG@10 was not
 
 ## Error analysis
 Per-dataset files are in `results/analysis/`: win/tie/loss counts, change by query term
-overlap and query length, and the best and worst queries.
+overlap and query length, and the ids of the best and worst queries (dataset text is not
+committed).
 
 - **Where fusion helps.** On SciFact the gain over BM25 is +0.278 on the third of queries
   sharing the fewest words with their relevant documents and +0.005 on the third sharing the

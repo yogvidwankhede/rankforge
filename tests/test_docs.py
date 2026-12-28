@@ -36,6 +36,12 @@ class Documents(unittest.TestCase):
         self.assertEqual(10, sum(r["significant"] and r["delta"] < 0 for r in rows))
         self.assertEqual(0, sum(r["significant"] and r["delta"] > 0 for r in rows))
 
+    def test_analysis_holds_ids_not_dataset_text(self):
+        for path in (ROOT / "results" / "analysis").glob("*.json"):
+            for groups in json.loads(path.read_text())["examples"].values():
+                for row in groups["worst"] + groups["best"]:
+                    self.assertEqual({"query_id", "delta", "top_document_id"}, set(row))
+
     def test_local_links_exist(self):
         for page in [ROOT / "README.md", *(ROOT / "docs").glob("*.md")]:
             for target in re.findall(r"\]\(([^)#]+)", page.read_text()):
