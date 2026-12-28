@@ -25,9 +25,16 @@ listed at its end.
 Every dataset and model revision is pinned in `configs/default.json`. Per-query scores are in
 `results/test/` and the top 20 documents per system and query in `results/runs/`.
 
-A rerun of SciFact from a fresh clone on the same machine (`python -m rankforge.reproduce
---datasets scifact`, fine-tuning included) gave the same test nDCG@10 to three decimals for all
-13 systems. The other five datasets were run once.
+### Reproduction
+All six datasets have been rerun once from a fresh clone on the same machine with the same
+installed packages. SciFact (`python -m rankforge.reproduce --datasets scifact`, fine-tuning
+included) gave the same test nDCG@10 to three decimals for all 13 systems. For the other five,
+every compared number in the train, dev and test results, and the TREC-COVID recall sweep,
+matched the published files to within 1e-9
+([results/reproduction.json](../results/reproduction.json)). Embeddings and fine-tuned models
+were rebuilt; raw datasets and pretrained models came from the local Hugging Face cache, so this
+does not test downloading them again. Pooled settings used the committed SciFact dev scores.
+Timings were not compared, and nothing was run on other hardware.
 
 ## Results
 Full tables, including Recall@100, MRR@10, latency and every test against BM25, are in

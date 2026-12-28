@@ -83,6 +83,12 @@ python -m rankforge.reproduce --datasets scifact   # one dataset
 python -m rankforge.reproduce                      # everything
 ```
 
+A rerun of five datasets from a fresh clone matched every compared train, dev, test and recall
+number to within 1e-9 ([results/reproduction.json](results/reproduction.json)); SciFact, rerun
+separately, matched test nDCG@10 to three decimals. These reruns used the same machine and
+packages, and reused the datasets and models already on disk, with no new downloads. Timings
+were not compared.
+
 Serve one dataset and query it:
 
 ```bash
@@ -102,7 +108,7 @@ has no authentication.
 - Six English BEIR datasets. SciFact test was already used by an earlier version of this repo.
 - TREC-COVID has 50 queries, and its unjudged documents count as not relevant.
 - Latency was measured once, on a shared Apple M4 Max laptop. Treat it as rough.
-- Fine-tuning used one seed, and GPU training is not bit-for-bit repeatable.
+- Fine-tuning used one seed, and GPU training is not guaranteed to be bit-for-bit repeatable.
 - No new method is proposed. This is a measurement study of standard ones.
 
 ## Where to go next
