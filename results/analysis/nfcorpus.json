@@ -101,41 +101,35 @@
    "worst": [
     {
      "query_id": "PLAIN-1473",
-     "query": "kohlrabi",
      "delta": -1.0,
-     "top_document": "Variability of iodine content in common commercially available edible seaweeds.. Dietary seaweeds, common in Asia and in Asian restaurants, have become establis"
+     "top_document_id": "MED-4660"
     },
     {
      "query_id": "PLAIN-2081",
-     "query": "shelf life",
      "delta": -0.6989700043360187,
-     "top_document": "Longevity and diet. Myth or pragmatism?. Longevity is a very complex phenomenon, because many environmental, behavioral, socio-demographic and dietary factors i"
+     "top_document_id": "MED-1378"
     },
     {
      "query_id": "PLAIN-1288",
-     "query": "grapes",
      "delta": -0.6083169141195837,
-     "top_document": "Prospective study of grapefruit intake and risk of breast cancer in postmenopausal women: the Multiethnic Cohort Study. In vitro and in vivo studies have shown "
+     "top_document_id": "MED-3200"
     }
    ],
    "best": [
     {
      "query_id": "PLAIN-3026",
-     "query": "Vitamin C-Enriched Bacon",
      "delta": 0.6309297535714575,
-     "top_document": "Effect of vitamin C supplements on physical performance.. Vitamin C is an essential component of the diet and may reduce the adverse effects of exercise-induced"
+     "top_document_id": "MED-3157"
     },
     {
      "query_id": "PLAIN-1537",
-     "query": "low-carb diets",
      "delta": 0.5884674004369673,
-     "top_document": "The effect of a plant-based low-carbohydrate (\"Eco-Atkins\") diet on body weight and blood lipid concentrations in hyperlipidemic subjects.. BACKGROUND: Low-carb"
+     "top_document_id": "MED-4515"
     },
     {
      "query_id": "PLAIN-2470",
-     "query": "Is Milk Good for Our Bones?",
      "delta": 0.5868730338750744,
-     "top_document": "Milk intake and risk of hip fracture in men and women: a meta-analysis of prospective cohort studies.. Milk contains calcium, phosphorus, and protein and is for"
+     "top_document_id": "MED-1337"
     }
    ]
   },
@@ -143,41 +137,35 @@
    "worst": [
     {
      "query_id": "PLAIN-1374",
-     "query": "hormonal dysfunction",
      "delta": -0.29062463495158997,
-     "top_document": "The effect of marjoram (Origanum majorana) tea on the hormonal profile of women with polycystic ovary syndrome: a randomised controlled pilot study.. BACKGROUND"
+     "top_document_id": "MED-820"
     },
     {
      "query_id": "PLAIN-1721",
-     "query": "NIH-AARP study",
      "delta": -0.27358726976933634,
-     "top_document": "Intensity and timing of physical activity in relation to postmenopausal breast cancer risk: the prospective NIH-AARP Diet and Health Study. Background Despite s"
+     "top_document_id": "MED-4787"
     },
     {
      "query_id": "PLAIN-3171",
-     "query": "Convergence of Evidence",
      "delta": -0.24785334910617754,
-     "top_document": "Myths, Presumptions, and Facts about Obesity. BACKGROUND Many beliefs about obesity persist in the absence of supporting scientific evidence (presumptions); som"
+     "top_document_id": "MED-2716"
     }
    ],
    "best": [
     {
      "query_id": "PLAIN-3026",
-     "query": "Vitamin C-Enriched Bacon",
      "delta": 1.0,
-     "top_document": "Effects of vitamins C and E on N-nitroso compound formation, carcinogenesis, and cancer.. The properties of N-nitroso compounds (NNC) and of vitamins C and E ar"
+     "top_document_id": "MED-4470"
     },
     {
      "query_id": "PLAIN-1679",
-     "query": "myelopathy",
      "delta": 1.0,
-     "top_document": "Irreversible subacute sclerotic combined degeneration of the spinal cord in a vegan subject.. OBJECTIVE: We describe a case of irreversible subacute sclerotic c"
+     "top_document_id": "MED-5142"
     },
     {
      "query_id": "PLAIN-551",
-     "query": "amnesia",
      "delta": 0.6131471927654584,
-     "top_document": "Amnesic shellfish poison.. Amnesic shellfish poisoning (ASP) is caused by consumption of shellfish that have accumulated domoic acid, a neurotoxin produced by s"
+     "top_document_id": "MED-4381"
     }
    ]
   },
@@ -185,41 +173,35 @@
    "worst": [
     {
      "query_id": "PLAIN-1679",
-     "query": "myelopathy",
      "delta": -0.7109351736821121,
-     "top_document": "Outbreak of progressive inflammatory neuropathy following exposure to aerosolized porcine neural tissue.. In the fall of 2007, the Minnesota Department of Healt"
+     "top_document_id": "MED-3288"
     },
     {
      "query_id": "PLAIN-551",
-     "query": "amnesia",
      "delta": -0.4359079059814106,
-     "top_document": "Prevalence of Cognitive Impairment without Dementia in the United States. Background Cognitive impairment without dementia is associated with increased risk for"
+     "top_document_id": "MED-991"
     },
     {
      "query_id": "PLAIN-2830",
-     "query": "Neurobiology of Artificial Sweeteners",
      "delta": -0.3636769181915874,
-     "top_document": "Possible neurologic effects of aspartame, a widely used food additive.. The artificial sweetener aspartame (L-aspartyl-L-phenylalanyl-methyl ester), is consumed"
+     "top_document_id": "MED-1623"
     }
    ],
    "best": [
     {
      "query_id": "PLAIN-2291",
-     "query": "ultra-processed foods",
      "delta": 0.23216707290635236,
-     "top_document": "Profits and pandemics: prevention of harmful effects of tobacco, alcohol, and ultra-processed food and drink industries.. The 2011 UN high-level meeting on non-"
+     "top_document_id": "MED-2726"
     },
     {
      "query_id": "PLAIN-1320",
-     "query": "Harvard Physicians\u2019 Study II",
      "delta": 0.20714198040934612,
-     "top_document": "Multivitamins in the Prevention of Cancer in Men: The Physicians\u2019 Health Study II Randomized Controlled Trial. Context Multivitamin preparations are the most co"
+     "top_document_id": "MED-2760"
     },
     {
      "query_id": "PLAIN-383",
-     "query": "What do you think of Dr. Jenkins' take on paleolithic diets?",
      "delta": 0.16958010263680806,
-     "top_document": "Evolution of the human diet: linking our ancestral diet to modern functional foods as a means of chronic disease prevention.. The evolution of the human diet ov"
+     "top_document_id": "MED-4299"
     }
    ]
   },
@@ -227,41 +209,35 @@
    "worst": [
     {
      "query_id": "PLAIN-1679",
-     "query": "myelopathy",
      "delta": -0.6845351232142712,
-     "top_document": "An outbreak of neurological autoimmunity with polyradiculoneuropathy in workers exposed to aerosolised porcine neural tissue: a descriptive study.. BACKGROUND: "
+     "top_document_id": "MED-3316"
     },
     {
      "query_id": "PLAIN-3026",
-     "query": "Vitamin C-Enriched Bacon",
      "delta": -0.5693234419266069,
-     "top_document": "Vitamins E and C in the Prevention of Cardiovascular Disease in Men: The Physicians\u2019 Health Study II Randomized Trial. Context Basic and observational studies s"
+     "top_document_id": "MED-4929"
     },
     {
      "query_id": "PLAIN-551",
-     "query": "amnesia",
      "delta": -0.4359079059814106,
-     "top_document": "The cumulative cost of additional wakefulness: dose-response effects on neurobehavioral functions and sleep physiology from chronic sleep restricti.... OBJECTIV"
+     "top_document_id": "MED-3538"
     }
    ],
    "best": [
     {
      "query_id": "PLAIN-2291",
-     "query": "ultra-processed foods",
      "delta": 0.23216707290635236,
-     "top_document": "Profits and pandemics: prevention of harmful effects of tobacco, alcohol, and ultra-processed food and drink industries.. The 2011 UN high-level meeting on non-"
+     "top_document_id": "MED-2726"
     },
     {
      "query_id": "PLAIN-3251",
-     "query": "EPIC Study",
      "delta": 0.22121065379518332,
-     "top_document": "Fruit and vegetable intake and overall cancer risk in the European Prospective Investigation into Cancer and Nutrition (EPIC).. BACKGROUND: It is widely believe"
+     "top_document_id": "MED-4861"
     },
     {
      "query_id": "PLAIN-1441",
-     "query": "Japan",
      "delta": 0.16198536297820942,
-     "top_document": "Incidence of Type 2 Diabetes in Japan: A Systematic Review and Meta-Analysis. Background The definition of incident type 2 diabetes varies across studies; hence"
+     "top_document_id": "MED-1332"
     }
    ]
   },
@@ -269,41 +245,35 @@
    "worst": [
     {
      "query_id": "PLAIN-1679",
-     "query": "myelopathy",
      "delta": -0.6845351232142712,
-     "top_document": "An outbreak of neurological autoimmunity with polyradiculoneuropathy in workers exposed to aerosolised porcine neural tissue: a descriptive study.. BACKGROUND: "
+     "top_document_id": "MED-3316"
     },
     {
      "query_id": "PLAIN-3074",
-     "query": "How to Help Prevent Abdominal Aortic Aneurysms",
      "delta": -0.6666666666666667,
-     "top_document": "Preventing and arresting coronary atherosclerosis.. The good news about coronary atherosclerosis is that it takes an awful lot of plaque before symptoms of myoc"
+     "top_document_id": "MED-4560"
     },
     {
      "query_id": "PLAIN-3026",
-     "query": "Vitamin C-Enriched Bacon",
      "delta": -0.5,
-     "top_document": "Vitamins C and E and Beta Carotene Supplementation and Cancer Risk: A Randomized Controlled Trial. Background Observational studies suggested that a diet high i"
+     "top_document_id": "MED-4928"
     }
    ],
    "best": [
     {
      "query_id": "PLAIN-2291",
-     "query": "ultra-processed foods",
      "delta": 0.23216707290635236,
-     "top_document": "Profits and pandemics: prevention of harmful effects of tobacco, alcohol, and ultra-processed food and drink industries.. The 2011 UN high-level meeting on non-"
+     "top_document_id": "MED-2726"
     },
     {
      "query_id": "PLAIN-531",
-     "query": "alternative medicine",
      "delta": 0.1848069573280242,
-     "top_document": "A systematic review of systematic reviews of homeopathy. Homeopathy remains one of the most controversial subjects in therapeutics. This article is an attempt t"
+     "top_document_id": "MED-3758"
     },
     {
      "query_id": "PLAIN-383",
-     "query": "What do you think of Dr. Jenkins' take on paleolithic diets?",
      "delta": 0.16958010263680806,
-     "top_document": "Evolution of the human diet: linking our ancestral diet to modern functional foods as a means of chronic disease prevention.. The evolution of the human diet ov"
+     "top_document_id": "MED-4299"
     }
    ]
   },
@@ -311,41 +281,35 @@
    "worst": [
     {
      "query_id": "PLAIN-1679",
-     "query": "myelopathy",
      "delta": -0.7109351736821121,
-     "top_document": "Outbreak of progressive inflammatory neuropathy following exposure to aerosolized porcine neural tissue.. In the fall of 2007, the Minnesota Department of Healt"
+     "top_document_id": "MED-3288"
     },
     {
      "query_id": "PLAIN-551",
-     "query": "amnesia",
      "delta": -0.4359079059814106,
-     "top_document": "Prevalence of Cognitive Impairment without Dementia in the United States. Background Cognitive impairment without dementia is associated with increased risk for"
+     "top_document_id": "MED-991"
     },
     {
      "query_id": "PLAIN-2830",
-     "query": "Neurobiology of Artificial Sweeteners",
      "delta": -0.3636769181915874,
-     "top_document": "Possible neurologic effects of aspartame, a widely used food additive.. The artificial sweetener aspartame (L-aspartyl-L-phenylalanyl-methyl ester), is consumed"
+     "top_document_id": "MED-1623"
     }
    ],
    "best": [
     {
      "query_id": "PLAIN-2291",
-     "query": "ultra-processed foods",
      "delta": 0.23216707290635236,
-     "top_document": "Profits and pandemics: prevention of harmful effects of tobacco, alcohol, and ultra-processed food and drink industries.. The 2011 UN high-level meeting on non-"
+     "top_document_id": "MED-2726"
     },
     {
      "query_id": "PLAIN-1320",
-     "query": "Harvard Physicians\u2019 Study II",
      "delta": 0.20714198040934612,
-     "top_document": "Multivitamins in the Prevention of Cancer in Men: The Physicians\u2019 Health Study II Randomized Controlled Trial. Context Multivitamin preparations are the most co"
+     "top_document_id": "MED-2760"
     },
     {
      "query_id": "PLAIN-383",
-     "query": "What do you think of Dr. Jenkins' take on paleolithic diets?",
      "delta": 0.16958010263680806,
-     "top_document": "Evolution of the human diet: linking our ancestral diet to modern functional foods as a means of chronic disease prevention.. The evolution of the human diet ov"
+     "top_document_id": "MED-4299"
     }
    ]
   }

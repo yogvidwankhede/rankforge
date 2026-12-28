@@ -1,5 +1,7 @@
 """Error analysis: where each step helps, hurts, and what nothing solves.
 
+Examples are saved as ids only: several BEIR datasets restrict redistribution of their text.
+
     python -m rankforge.analyze nfcorpus
 """
 import json
@@ -72,8 +74,8 @@ def main(name):
                                        strict=True)]
         order = sorted(range(len(ids)), key=lambda i: (delta[i], ids[i]))
         examples[f"{new} vs {old}"] = {
-            label: [{"query_id": ids[i], "query": queries[ids[i]][:300], "delta": delta[i],
-                     "top_document": docs[runs[new][ids[i]][0]][:160]}
+            label: [{"query_id": ids[i], "delta": delta[i],
+                     "top_document_id": runs[new][ids[i]][0]}
                     for i in picked if delta[i]]
             for label, picked in (("worst", order[:3]), ("best", order[::-1][:3]))}
     out = {"dataset": name,
