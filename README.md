@@ -110,3 +110,26 @@ has no authentication.
 - [docs/report.md](docs/report.md): the full report
 - [docs/research.md](docs/research.md): open questions, next experiments, how to extend the code
 - [docs/protocol.md](docs/protocol.md): the evaluation protocol and deviations from it
+
+## Licence and third-party terms
+The code and documentation here are under [Apache-2.0](LICENSE). To cite, see
+[CITATION.cff](CITATION.cff). That licence does not cover the datasets or models, which are not
+included: the code downloads them from Hugging Face. The committed results hold query ids,
+document ids and scores, not text.
+
+Check the terms of each source before you use it. BEIR
+[does not grant a licence to the datasets](https://github.com/beir-cellar/beir), and its
+Hugging Face cards tag them `cc-by-sa-4.0`, which can be looser than the source's own terms:
+
+| Dataset | Terms stated by the source (read 2026-12-27) |
+|---|---|
+| SciFact | [claims CC BY 4.0, abstracts ODC-By 1.0](https://github.com/allenai/scifact/blob/master/LICENSE.md) |
+| NFCorpus | [free for academic purposes; other uses need permission checks](https://www.cl.uni-heidelberg.de/statnlpgroup/nfcorpus/) |
+| FiQA | [task 2 data marked non-commercial only](https://sites.google.com/view/fiqa) |
+| ArguAna | source terms not confirmed |
+| SciDocs | [CC BY 4.0](https://github.com/allenai/scidocs/blob/master/LICENSE) |
+| TREC-COVID (CORD-19) | [text and data mining only](https://github.com/allenai/cord19/blob/master/LICENSE) |
+
+Model cards list `all-MiniLM-L6-v2` and both MS MARCO cross-encoders as Apache-2.0, and both
+`bge` encoders, `bge-reranker-base` and `e5-small-v2` as MIT. The cross-encoders were trained
+on MS MARCO, which has its own terms. Fine-tuned weights are not distributed.
