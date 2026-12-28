@@ -1,0 +1,87 @@
+{
+ "nfcorpus": {
+  "train": {
+   "values": 18,
+   "differ": 0,
+   "largest_difference": 0.0
+  },
+  "dev": {
+   "values": 86,
+   "differ": 0,
+   "largest_difference": 0.0
+  },
+  "test": {
+   "values": 12929,
+   "differ": 0,
+   "largest_difference": 0.0
+  },
+  "changed_means": [],
+  "commits": [
+   "67e93ad",
+   "62c9600"
+  ]
+ },
+ "fiqa": {
+  "train": {
+   "values": 18,
+   "differ": 0,
+   "largest_difference": 0.0
+  },
+  "dev": {
+   "values": 86,
+   "differ": 0,
+   "largest_difference": 0.0
+  },
+  "test": {
+   "values": 25929,
+   "differ": 0,
+   "largest_difference": 0.0
+  },
+  "changed_means": [],
+  "commits": [
+   "67e93ad",
+   "62c9600"
+  ]
+ },
+ "arguana": {
+  "test": {
+   "values": 43594,
+   "differ": 0,
+   "largest_difference": 0.0
+  },
+  "changed_means": [],
+  "commits": [
+   "67e93ad",
+   "62c9600"
+  ]
+ },
+ "scidocs": {
+  "test": {
+   "values": 31008,
+   "differ": 0,
+   "largest_difference": 0.0
+  },
+  "changed_means": [],
+  "commits": [
+   "67e93ad",
+   "62c9600"
+  ]
+ },
+ "trec-covid": {
+  "test": {
+   "values": 1558,
+   "differ": 0,
+   "largest_difference": 0.0
+  },
+  "changed_means": [],
+  "commits": [
+   "67e93ad",
+   "62c9600"
+  ],
+  "ann": {
+   "values": 90,
+   "differ": 0,
+   "largest_difference": 0.0
+  }
+ }
+}

@@ -2,6 +2,7 @@ import importlib.util
 import unittest
 
 from rankforge.analyze import overlap, terciles, win_tie_loss
+from rankforge.compare import differences, mean_changes
 from rankforge.report import render, significance
 from rankforge.reproduce import stages
 from rankforge.serve import Engine, create_app
@@ -49,6 +50,21 @@ class Report(unittest.TestCase):
         rows = significance([result], n_perm=2000)
         self.assertEqual([None, True, False], [r.get("significant") for r in rows])
         self.assertIn("1.000*", render(rows, ["scifact"], {}))
+
+
+class Compare(unittest.TestCase):
+    def test_counts_changes_and_ignores_timings(self):
+        old = {"a": [1.0, 2.0], "p50_ms": 1, "environment": {"commit": "x"}, "k": "v"}
+        new = {"a": [1.0, 2.5], "p50_ms": 9, "environment": {"commit": "y"}, "k": "v"}
+        self.assertEqual({"values": 3, "differ": 1, "largest_difference": 0.5},
+                         differences(old, new))
+
+    def test_mean_changes_lists_only_moved_metrics(self):
+        old = {"systems": {"s": {"ndcg@10": [0, 1], "mrr@10": [1, 1]}}}
+        new = {"systems": {"s": {"ndcg@10": [1, 1], "mrr@10": [1, 1]}}}
+        rows = mean_changes(old, new)
+        self.assertEqual([("ndcg@10", 0.5, 1)],
+                         [(r["metric"], r["published"], r["rerun"]) for r in rows])
 
 
 class Reproduce(unittest.TestCase):

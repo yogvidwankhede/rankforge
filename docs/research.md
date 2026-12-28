@@ -5,6 +5,9 @@
 2. Run it: `RANKFORGE_CONFIG=configs/mine.json python -m rankforge.reproduce`.
 3. Choose settings on dev only. `--dry-run` prints the stages.
 
+To check a run against the published numbers:
+`python -m rankforge.compare <your results_dir> <datasets...>` (timings are ignored).
+
 Each run records the git commit, seed and package versions. Keep the tree clean when running so
 the recorded commit is the code that ran. Delete `data/embeddings/` if you change a model
 revision or prefix, because cached vectors are keyed by model name only.
